@@ -1,7 +1,7 @@
 /*
 ### What’s This Section About ? 
 
-# This section is mainly for revising JavaScript from the basics. Even though it starts from scratch, you should already know JavaScript. It is not for complete beginners.
+# This section is designed to help you revise JavaScript, starting with the basics. Although it covers fundamental concepts, it assumes you already have some knowledge of JavaScript and is not intended for complete beginners.
 
 ---------------------------------------------------------------------------------------------------
 

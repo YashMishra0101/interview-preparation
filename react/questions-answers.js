@@ -1,8 +1,6 @@
 /*
 # React Interview Questions and Answers
 
-## Components and rendering
-
 # 1) What is a component in React?
 
 A component is a function that returns JSX and is used to build the UI in React. Reusability is one of the main advantages of components (but a component doesn't necessarily have to be reusable. Even a page can be a component)

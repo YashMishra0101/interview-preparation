@@ -1,9 +1,6 @@
 /*
 # JavaScript Interview Questions
 
-# Note
-> Practice explaining the behavior behind each answer. See answers.js for the matching explanations and concepts.js for longer notes.
-
 --Total: 26 Questions
 
 # 1) When does JavaScript coerce types? Explain the difference between == and ===, then predict the values and types below.

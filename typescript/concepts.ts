@@ -29,9 +29,9 @@ are well-defined, such as returning multiple values from a function.
 //---Code
 
 let myTuple: [string, number];
-myTuple = ["Yashu", 22]; // Correct
-// myTuple = [22, "Yashu"]; // Error, wrong order
-// myTuple =["Yashu", 22, 33] // it won't work because the tuple is restricted to two elements—a string and a number.
+myTuple = ["Yash", 22]; // Correct
+// myTuple = [22, "Yash"]; // Error, wrong order
+// myTuple =["Yash", 22, 33] // it won't work because the tuple is restricted to two elements—a string and a number.
 
 let bFour: [number, string] = [5, "naam"];
 
@@ -69,7 +69,7 @@ It bypasses TypeScript’s type-checking, which is useful when you don't know th
 
 let a; // This is `any` by default because no type is specified
 a = 10;         // You can assign a number
-a = "Yashu";    // Now, you can assign a string
+a = "Yash";    // Now, you can assign a string
 
 a.toUpperCase(); // This works because TypeScript doesn't check the type for `any`.
 
@@ -85,7 +85,7 @@ check the type. It forces you to be careful.
 
 let b: unknown; 
 b = 10;
-b = "Yashu";
+b = "Yash";
 
 // b.toUpperCase() // This would cause an error because TypeScript doesn't know if `b` is a string
 
@@ -107,7 +107,7 @@ let abc = (): void => {
 }
 
 let abcTwo = (): string => {
-  return "Yashu"; // This function returns a string
+  return "Yash"; // This function returns a string
 }
 
 
@@ -182,7 +182,7 @@ Key Difference:
 //>Example :
 
 function greet(): void {
-  console.log("Hello, Yashu!"); //example of void
+  console.log("Hello, Yash!"); //example of void
 }
 
 function throwError(message: string): never {
@@ -276,7 +276,7 @@ readability and maintainability. It can represent primitive types, union types, 
 
 type Age=number|boolean;
 
-let yashu:Age=22;
+let Yash:Age=22;
 
 //-- Example 2
 

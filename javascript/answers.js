@@ -284,5 +284,4 @@ JSX is a syntax extension that lets you write HTML-like markup in JavaScript. A 
 
 Babel and SWC can transform JavaScript syntax and JSX into code supported by the target environment. A bundler resolves module dependencies and packages them into browser-ready files or chunks. Vite provides a development server with hot updates and a production build command. Node.js runs tools such as Vite and package managers during development. The browser executes the resulting client-side JavaScript.
 
-// See dsa/questions.js and dsa/answers.js for algorithm practice.
 */
