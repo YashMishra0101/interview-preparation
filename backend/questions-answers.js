@@ -1,5 +1,9 @@
 /*
-#1) What is CORS?
+# Backend Interview Questions and Answers
+
+## Questions with answers
+
+# 1) What is CORS?
 
 CORS = Cross-Origin Resource Sharing
 
@@ -22,8 +26,7 @@ Basically, it stops unauthorized cross-origin access unless the server explicitl
 
 CORS is like a bouncer 🧍‍♂️ at a club (your backend) who checks the ID (origin) of anyone (frontend) trying to enter. Only the ones you approve get access inside.
 
-
-#2) What is Middleware?
+# 2) What is middleware?
 
 A middleware is a function that has access to the request object (req), the response object (res), and the next middleware function (next) in the application’s request-response cycle.
 
@@ -33,7 +36,7 @@ It can modify the request and response objects, execute code, end the request-re
 
 Middleware is a function that has access to the request object (req), the response object (res), and the next function in the application’s request-response cycle. It can run any code, modify req and res, end the cycle by sending a response, or pass control to the next middleware using next(). For example, an authentication middleware can verify a token and call next() if it’s valid, or return a 401 if not. If a middleware neither responds nor calls next(), the request will hang.
 
-#3) What is JSON?
+# 3) What is JSON?
 
 “JSON (JavaScript Object Notation) is a lightweight, text-based format used to store and transfer data between a client and a server. It is easy to read for humans and easy for machines to parse. JSON is used in both websites and mobile apps — whenever data travels between frontend and backend through APIs, it usually travels in JSON format.”
 
@@ -77,16 +80,24 @@ Here:
 
 // Reference: https://claude.ai/public/artifacts/1f1d7e88-ed18-470f-9855-14b61fde420e
 
-#4) What is BSON?
+## Questions for further review
+
+# 4) What is BSON?
 
 // Reference: https://claude.ai/public/artifacts/979a2fce-fdbd-4d6d-aae4-e1eccc992f40
 
-#5) What is Multer?
-#6) What is mongoose-aggregate-paginate-v2?
-#7)Cors
-#8)Cloudinary
-#9)Cookieparser
-#10)Jsonwebtoken
-#11)Bcrypt
+# 5) What is Multer?
+
+# 6) What is `mongoose-aggregate-paginate-v2`?
+
+# 7) What is CORS?
+
+# 8) What is Cloudinary?
+
+# 9) What is the `cookie-parser` middleware?
+
+# 10) What is the `jsonwebtoken` package?
+
+# 11) What is bcrypt?
 */
 

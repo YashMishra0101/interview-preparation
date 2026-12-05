@@ -1,5 +1,7 @@
 /*
-#Quick Points
+# TypeScript Concepts and Interview Questions
+
+## Setup and quick reference
 
 - TypeScript cannot run directly on a browser because browsers only understand JavaScript. TypeScript needs
  to be transpiled (or compiled) into JavaScript before it can be executed in the browser.
@@ -10,8 +12,9 @@
 - Ctrl + `  (To open the current terminal)
 - Ctrl + S  (To save the file)
 
-#1)Tuples in TypeScript:
+## Type fundamentals
 
+# 1) What is a tuple in TypeScript?
 
 In TypeScript, a Tuple is a special type of array where the **number of elements and their types are 
 fixed. This means each element in the tuple can have a different type, and their order is important. 
@@ -32,7 +35,7 @@ myTuple = ["Yashu", 22]; // Correct
 
 let bFour: [number, string] = [5, "naam"];
 
-#2)Enums
+# 2) What are enums in TypeScript?
 
 Enums in TypeScript are a way to group together related values that are constants, making your code easier to read
 and maintain. Instead of using individual variables for each constant, you use an enum to give them meaningful
@@ -57,7 +60,7 @@ let currentStatus: Status = Status.Success;
 console.log(currentStatus); // Output: 1
 
 
-#3)Any, Unknown, Void, Null, Undefined, Never
+# 3) How are `any`, `unknown`, `void`, `null`, `undefined`, and `never` used in TypeScript?
 
 1. Any
 The `any` type means that a variable can hold any type of value—numbers, strings, objects, anything.
@@ -157,7 +160,7 @@ let errorFunction = (): never => {
 
 /*
 
-#4)Void vs Never in TypeScript
+# 4) What is the difference between `void` and `never` in TypeScript?
 
 1. `void`:
 - Use: For functions that complete normally but do not return a value**.
@@ -197,9 +200,9 @@ Summary of Usage:
 - `null` and `undefined`: Represent absence of value.
 - `never`: For functions that don't return, like those that throw errors.
 
---------------------
+## Type inference and composition
 
-#5)What is type Inference in TypeScript ?
+# 5) What is type inference in TypeScript?
 
 Automatic identification
 
@@ -213,7 +216,7 @@ support, and to maintain code readability, especially in larger projects and for
 
 Example : let num = 5; // TypeScript infers that 'num' is of type 'number'
 
-#6)What is a Union ?
+# 6) What is a union type in TypeScript?
 
 A union in TypeScript allows you to define a variable that can hold multiple types of values. 
 This means you can combine different types into a single type, providing flexibility while 
@@ -231,7 +234,7 @@ Using union types helps create more dynamic and flexible code while still benefi
 from TypeScript’s type-checking features
 
 
-#7)Intersection : 
+# 7) What is an intersection type in TypeScript?
 
 =>Intersection types in TypeScript allow you to combine multiple types into a single type that includes 
 all properties from the combined types. An intersection type is created using the & operator, which 
@@ -262,7 +265,7 @@ let combine: userInfo = {
 
 console.log(combine)
 
-#8)Type alias
+# 8) What is a type alias in TypeScript?
 
 A Type alias allows you to define a common type once and reuse it in different places, instead of 
 rewriting the same type multiple times. It makes your code cleaner and easier to manage.
@@ -296,7 +299,9 @@ let user: Person = {
 console.log(user);
 
 
-#9)What is Type Inference in TypeScript? (Recap of #5)
+## Recap
+
+# 9) How does type inference work in TypeScript? (Recap of question 5)
 
 Type inference in TypeScript is the ability of the compiler to automatically determine the type of a 
 variable or expression based on its value or context, without needing explicit type annotations. 

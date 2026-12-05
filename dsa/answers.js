@@ -1,607 +1,686 @@
 /*
-# 📊 DSA Answers — Arrays, Strings, Sorting, Searching & Recursion
+# DSA Interview Answers
 
-# Note 🤚
-> This file contains answers and explanations for all DSA questions.
-> Each answer includes multiple approaches where applicable, along with Time Complexity (TC) and Space Complexity (SC).
+> The numbering matches questions.js. Run each example separately. The merge sort example uses the helper from answer 9.
 
 --Total: 18 Questions
 
-#Ans 1) Array Sum
-let arr = [10, 20, 30, 40, 50];
+## Arrays
 
----Simple for loop
-let arrTotal = 0;
-for (let a = 0; a < arr.length; a++) {
-  arrTotal += arr[a];
-}
-console.log(arrTotal);
+#Ans 1) Array sum
 
-TC: O(n)
-SC: O(1)
+### Indexed loop
 
----Using for of loop
-let sum = 0;
-for (let value of arr) {
-  sum += value;
-}
-console.log(sum);
+```js
+const numbers = [10, 20, 30, 40, 50];
 
----Using reduce
-let sum = arr.reduce((accum, next) => {
-  return accum + next;
-});
-console.log(sum);
-
-
-#Ans 2) Largest Value in Array
-let arr=[10,20,78,30,85,40,50,];
-
----First Solution:
-
-let biggestValue=arr[0]
-for(let i=1; i<arr.length; i++){
-    if(biggestValue<arr[i]){
-        biggestValue=arr[i]
-    }
+let total = 0;
+for (let index = 0; index < numbers.length; index++) {
+  total += numbers[index];
 }
 
-console.log(biggestValue);
+console.log(total); // 150
+```
 
-TC: O(n)
-SC: O(1)
+### for...of loop
 
----Second Solution (In Industry)
+```js
+const numbers = [10, 20, 30, 40, 50];
 
-let arr=[10,20,78,4,30,85,40,50,];
-
-let max=Math.max(...arr)
-console.log(max);
-
-TC: O(n)
-SC: O(n)
-
-#Ans 3) Lowest Value in Array
-let arr=[10,20,78,4,30,85,40,50,];
-
----First Solution
-
-let smallestValue=arr[0]
-for(let i=1; i<arr.length; i++){
-    if(arr[i]<smallestValue){
-        smallestValue=arr[i]
-    }
+let total = 0;
+for (const number of numbers) {
+  total += number;
 }
 
-console.log(smallestValue);
+console.log(total); // 150
+```
 
-TC: O(n)
-SC: O(1)
+### reduce()
 
----Second Solution
+```js
+const numbers = [10, 20, 30, 40, 50];
+const total = numbers.reduce((sum, number) => sum + number, 0);
 
-let arr=[10,20,78,4,30,85,40,50,];
+console.log(total); // 150
+```
 
-let min=Math.min(...arr)
-console.log(min);
+All three approaches take O(n) time and O(1) extra space. They return zero for an empty array.
 
-TC: O(n)
-SC: O(n)
+#Ans 2) Largest value
 
-#Ans 4) First and Second Maximum
-let arr1 = [10, 20, 78, 4, 30, 85, 40, 50, 80, 86, 99, 87, 89, 9, 98, 99];
-let arr2 = [50, 50, 50, 50];
-let arr3 = [99, 99, 99, 89, 87];
+### Linear scan
 
-let firstSecondMaxArray = (arr) => {
-  let firstMax = -Infinity;
-  let secondMax = -Infinity;
-  for (let a = 0; a < arr.length; a++) {
-    if (firstMax < arr[a]) {
-      secondMax = firstMax;
-      firstMax = arr[a];
-    } else if (arr[a] > secondMax && arr[a] < firstMax) {
-      secondMax = arr[a];
-    }
-  }
-  if (secondMax === -Infinity) {
-    secondMax = "No second max";
-  }
+Start with the first element so that the scan also works when every number is negative.
 
-  return { firstMax, secondMax };
-};
+```js
+const numbers = [10, 20, 78, 30, 85, 40, 50];
 
-console.log(firstSecondMaxArray(arr1));
-
-#Ans 5) Reverse the Array
-
----First Solution
-
-let arr=[1,2,3,4,5,6,7,8,9,10,11,12];
-
-let reverse=arr.reverse();
-console.log(reverse);
-
->>It modifies the original array
-
-So we can use this approach:
-
-let reverse=[...arr];
-
-console.log(reverse.reverse());
-
----Second Way (Not optimal: We are creating a new array based on the previous array, it takes same space as the previous array.)
-
-let arr=[1,2,3,4,5,6,7,8,9,10,11,12];
-
-let revArray=[];
-for(let a=arr.length-1; a>=0; a--){
-   revArray.push(arr[a])
-}
-
-console.log(revArray);
-
----Third Solution (Optimal)
-
-let arr=[1,2,3,4,5,6,7,8,9,10,11,12];
-let arr2=[0,45,98,1,33,1,-7,55];
-
-let a = 0;
-let b = arr.length - 1;
-
-while (a < b) {
-  let temp = arr[a];
-  arr[a] = arr[b];
-  arr[b] = temp;
-  a++;
-  b--;
-}
-
-console.log(arr);
-
-Method name: Two-pointer swapping technique (in-place reversal)
-- Time Complexity: O(n)
-- Space Complexity: O(1)
-
-#Ans 6) Put 0s Left, 1s Right
-
-let arr=[0,0,1,0,1,0,1,1,0,1,0]
-
----First Approach
-let a = 0;
-let b = arr.length - 1;
-while (a < b) {
-  if (arr[a] === 1) {
-    let temp = arr[a];
-    arr[a] = arr[b];
-    arr[b] = temp;
-    b--;
-  }
-  if (arr[a] !== 1) {
-    a++;
+let largest = numbers[0];
+for (let index = 1; index < numbers.length; index++) {
+  if (numbers[index] > largest) {
+    largest = numbers[index];
   }
 }
 
-console.log(arr);
+console.log(largest); // 85
+```
 
-- Time Complexity: O(n)
-- Space Complexity: O(1)
+Time O(n). Extra space O(1).
 
----Second Approach (Better) (Two Pointer - Partition Process used in QuickSort)
+### Math.max()
 
-let a=0;
-let b=0;
+```js
+const numbers = [10, 20, 78, 30, 85, 40, 50];
+console.log(Math.max(...numbers)); // 85
+```
 
-while(a<arr.length){
-  if(arr[a]===0){
-    let temp=arr[a];
-    arr[a]=arr[b];
-    arr[b]=temp;
-    b++;
+Time O(n). Spreading passes n arguments and can hit the engine's argument limit on large arrays.
+
+#Ans 3) Smallest value
+
+### Linear scan
+
+```js
+const numbers = [10, 20, 78, 4, 30, 85, 40, 50];
+
+let smallest = numbers[0];
+for (let index = 1; index < numbers.length; index++) {
+  if (numbers[index] < smallest) {
+    smallest = numbers[index];
   }
-  a++;
 }
 
-console.log(arr);
+console.log(smallest); // 4
+```
 
-- Time Complexity: O(n)
-- Space Complexity: O(1)
+Time O(n). Extra space O(1).
 
+### Math.min()
 
-#Ans 7) Palindrome Check
+```js
+const numbers = [10, 20, 78, 4, 30, 85, 40, 50];
+console.log(Math.min(...numbers)); // 4
+```
 
----Solution One using built-in methods
+Time O(n). Spreading passes n arguments, with the same limit as Math.max().
 
-let checkPalindrom = (string) => {
-  let rev = string.split("").reverse().join("");
-  return rev === string ? true : false;
-};
+#Ans 4) Largest and second-largest distinct values
 
----Second Solution
+When a new largest value appears, move the previous largest value into second place. Ignore repeats of the largest value.
 
-let checkPalindrom = (string) => {
-    let rev="";
-  for (let i = string.length-1; i >= 0; i--) {
-       rev+=string[i]
-  }
-  return rev ===string ? true : false;
-};
+```js
+function findTwoLargest(numbers) {
+  let largest = -Infinity;
+  let secondLargest = -Infinity;
 
-console.log(checkPalindrom("abcdef"));
-
----Third Solution using Two Pointer
-
-const checkPalindrom = (para) => {
-  let a = 0;
-  let b = para.length - 1;
-
-  while (a < b) {
-    if (para[a] !== para[b]) {
-      return "Not a palindrome";
-    }
-    a++;
-    b--;
-  }
-
-  return "It's a palindrome";
-};
-
-console.log(checkPalindrom(a));
-
-#Ans 8) Two Pointer — Two Sum
-let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-let target = 13;
-
-const checkTarget = (target) => {
-  let right = 0;
-  let left = arr.length - 1;
-  while (right < left) {
-    let total = arr[right] + arr[left];
-    if (total < target) {
-      right++;
-    } else if (total > target) {
-      left--;
-    } else {
-      console.log(`Found: ${arr[right]} + ${arr[left]} = ${total}`);
-      return;
+  for (const number of numbers) {
+    if (number > largest) {
+      secondLargest = largest;
+      largest = number;
+    } else if (number < largest && number > secondLargest) {
+      secondLargest = number;
     }
   }
-  console.log("No Target Found");
-  return;
-};
 
-checkTarget(13);
+  return {
+    largest,
+    secondLargest: secondLargest === -Infinity ? null : secondLargest,
+  };
+}
 
-- Time Complexity: O(n)
-- Space Complexity: O(1)
+console.log(findTwoLargest([10, 20, 78, 4, 30, 85, 40, 50, 80, 86, 99, 87, 89, 9, 98, 99]));
+// { largest: 99, secondLargest: 98 }
+console.log(findTwoLargest([50, 50, 50, 50]));
+// { largest: 50, secondLargest: null }
+console.log(findTwoLargest([99, 99, 99, 89, 87]));
+// { largest: 99, secondLargest: 89 }
+```
 
-#Ans 9) Frequency Counter
+Time O(n). Extra space O(1).
 
-let str = "zZabcdedcjbAeeee";
+#Ans 5) Reverse an array
 
-let count = {};
+### Built-in method
 
-for (let a = 0; a < str.length; a++) {
-  let char = str[a].toLocaleLowerCase();
+reverse() mutates the array. To preserve the input, copy it before reversing.
 
-  if (count[char]) {
-    count[char]++;
+```js
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+console.log([...numbers].reverse()); // Reversed copy
+console.log(numbers.reverse());      // Reversed in place
+```
+
+### Backward traversal
+
+```js
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const reversed = [];
+
+for (let index = numbers.length - 1; index >= 0; index--) {
+  reversed.push(numbers[index]);
+}
+
+console.log(reversed);
+```
+
+### In-place swaps with two pointers
+
+```js
+const numbers = [0, 45, 98, 1, 33, 1, -7, 55];
+
+let left = 0;
+let right = numbers.length - 1;
+
+while (left < right) {
+  const value = numbers[left];
+  numbers[left] = numbers[right];
+  numbers[right] = value;
+  left++;
+  right--;
+}
+
+console.log(numbers); // [55, -7, 1, 33, 1, 98, 45, 0]
+```
+
+All approaches take O(n) time. The in-place swap uses O(1) extra space. Creating a reversed copy uses O(n) space for the result.
+
+#Ans 6) Partition a binary array
+
+### Pointers from both ends
+
+Move the left pointer past a zero. If it finds a one, swap it with the element on the right and move the right pointer inward.
+
+```js
+const bits = [0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0];
+
+let left = 0;
+let right = bits.length - 1;
+
+while (left < right) {
+  if (bits[left] === 0) {
+    left++;
   } else {
-    count[char] = 1;
+    const value = bits[left];
+    bits[left] = bits[right];
+    bits[right] = value;
+    right--;
   }
 }
 
-console.log(count);
+console.log(bits); // [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+```
 
-TC = O(n)
-SC = O(n)
+### Partition boundary
 
-#Ans 10) Fibonacci Series — 4 Variations
+Track the next position for a zero and swap each zero you find into that position.
 
->>1)
-const fiboNumber = (n) => {
-  if (n <= 0) return [];
+```js
+const bits = [0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0];
+
+let nextZero = 0;
+for (let index = 0; index < bits.length; index++) {
+  if (bits[index] === 0) {
+    const value = bits[nextZero];
+    bits[nextZero] = bits[index];
+    bits[index] = value;
+    nextZero++;
+  }
+}
+
+console.log(bits); // [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1]
+```
+
+Both approaches take O(n) time and O(1) extra space.
+
+## Strings
+
+#Ans 7) Palindrome check
+
+### Compare with the reversed string
+
+```js
+const text = "abcdef";
+const reversed = text.split("").reverse().join("");
+
+console.log(reversed === text); // false
+```
+
+Time O(n). Extra space O(n).
+
+### Build the reversed string with a loop
+
+```js
+const text = "abcdef";
+let reversed = "";
+
+for (let index = text.length - 1; index >= 0; index--) {
+  reversed += text[index];
+}
+
+console.log(reversed === text); // false
+```
+
+The loop visits n characters and builds a new string of length n.
+
+### Compare from both ends
+
+```js
+function isPalindrome(text) {
+  let left = 0;
+  let right = text.length - 1;
+
+  while (left < right) {
+    if (text[left] !== text[right]) return false;
+    left++;
+    right--;
+  }
+
+  return true;
+}
+
+console.log(isPalindrome("abcdef")); // false
+console.log(isPalindrome("level"));  // true
+```
+
+Time O(n). Extra space O(1).
+
+#Ans 8) Character frequencies
+
+Convert each character to lowercase before adding it to the frequency count.
+
+```js
+const text = "zZabcdedcjbAeeee";
+const counts = {};
+
+for (const character of text) {
+  const key = character.toLowerCase();
+  counts[key] = (counts[key] ?? 0) + 1;
+}
+
+console.log(counts); // { z: 2, a: 2, b: 2, c: 2, d: 2, e: 5, j: 1 }
+```
+
+Time O(n). The result takes O(k) space for k distinct characters.
+
+## Sorting and searching
+
+#Ans 9) Merge two sorted arrays
+
+Compare the next unused value in each array, take the smaller one, and append any values left when the other array is exhausted.
+
+```js
+function mergeSortedArrays(first, second) {
+  let left = 0;
+  let right = 0;
+  const merged = [];
+
+  while (left < first.length && right < second.length) {
+    if (first[left] <= second[right]) {
+      merged.push(first[left]);
+      left++;
+    } else {
+      merged.push(second[right]);
+      right++;
+    }
+  }
+
+  while (left < first.length) {
+    merged.push(first[left]);
+    left++;
+  }
+
+  while (right < second.length) {
+    merged.push(second[right]);
+    right++;
+  }
+
+  return merged;
+}
+
+const first = [3, 5, 8, 9, 89, 92];
+const second = [1, 6, 34, 67, 90, 95, 102, 999];
+console.log(mergeSortedArrays(first, second));
+// [1, 3, 5, 6, 8, 9, 34, 67, 89, 90, 92, 95, 102, 999]
+```
+
+Time O(n + m), where n and m are the input lengths. The result takes O(n + m) space.
+
+#Ans 10) Sorting algorithms
+
+### Bubble sort
+
+Swap adjacent values that are out of order. Each pass moves the largest remaining value to the end of the unsorted portion.
+
+```js
+function bubbleSort(numbers) {
+  for (let pass = 0; pass < numbers.length - 1; pass++) {
+    let swapped = false;
+
+    for (let index = 0; index < numbers.length - 1 - pass; index++) {
+      if (numbers[index] > numbers[index + 1]) {
+        const value = numbers[index];
+        numbers[index] = numbers[index + 1];
+        numbers[index + 1] = value;
+        swapped = true;
+      }
+    }
+
+    if (!swapped) break;
+  }
+
+  return numbers;
+}
+
+console.log(bubbleSort([2, 78, 9, 23, 3, -5, 0, 95, 1, 54, 77, -88]));
+```
+
+Time O(n²) in the worst case or O(n) when already sorted. Extra space O(1).
+
+### Selection sort
+
+Find the smallest value in the unsorted part and move it to the next position.
+
+```js
+function selectionSort(numbers) {
+  for (let index = 0; index < numbers.length - 1; index++) {
+    let minimumIndex = index;
+
+    for (let next = index + 1; next < numbers.length; next++) {
+      if (numbers[next] < numbers[minimumIndex]) {
+        minimumIndex = next;
+      }
+    }
+
+    if (minimumIndex !== index) {
+      const value = numbers[minimumIndex];
+      numbers[minimumIndex] = numbers[index];
+      numbers[index] = value;
+    }
+  }
+
+  return numbers;
+}
+
+console.log(selectionSort([2, 78, 9, 23, 3, -5, 0, 95, 1, 54, 77, -88]));
+```
+
+Time O(n²). Extra space O(1).
+
+### Insertion sort
+
+Take each new value, shift larger values in the sorted prefix to the right, then insert the value in the gap.
+
+```js
+function insertionSort(numbers) {
+  for (let index = 1; index < numbers.length; index++) {
+    const current = numbers[index];
+    let previous = index - 1;
+
+    while (previous >= 0 && numbers[previous] > current) {
+      numbers[previous + 1] = numbers[previous];
+      previous--;
+    }
+
+    numbers[previous + 1] = current;
+  }
+
+  return numbers;
+}
+
+console.log(insertionSort([2, 78, 9, 23, 3, -5, 0, 95, 1, 54, 77, -88]));
+```
+
+Time O(n²) in the worst case or O(n) when already sorted. Extra space O(1).
+
+### Merge sort
+
+Split the input in half, sort each half recursively, and merge the sorted halves. This example uses mergeSortedArrays() from answer 9.
+
+```js
+function mergeSort(numbers) {
+  if (numbers.length < 2) return numbers.slice();
+
+  const middle = Math.floor(numbers.length / 2);
+  const left = mergeSort(numbers.slice(0, middle));
+  const right = mergeSort(numbers.slice(middle));
+
+  return mergeSortedArrays(left, right);
+}
+
+console.log(mergeSort([2, 78, 9, 23, 3, -5, 0, 95, 1, 54, 77, -88]));
+```
+
+Time O(n log n). The sliced halves and merged arrays take O(n) peak extra space. The recursive call stack takes O(log n) space.
+
+#Ans 11) Binary search
+
+Compare the target with the middle value and discard the half that cannot contain it.
+
+```js
+function binarySearch(numbers, target) {
+  let first = 0;
+  let last = numbers.length - 1;
+
+  while (first <= last) {
+    const middle = first + Math.floor((last - first) / 2);
+
+    if (numbers[middle] === target) return middle;
+
+    if (numbers[middle] < target) {
+      first = middle + 1;
+    } else {
+      last = middle - 1;
+    }
+  }
+
+  return -1;
+}
+
+const numbers = [2, 5, 14, 25, 67, 89, 103, 117, 150];
+console.log(binarySearch(numbers, 25)); // 3
+console.log(binarySearch(numbers, 26)); // -1
+```
+
+Time O(log n). Extra space O(1).
+
+#Ans 12) Two-pointer sum
+
+Start at opposite ends of the sorted array. Move the left pointer right if the sum is too small, or move the right pointer left if the sum is too large.
+
+```js
+function findPair(numbers, target) {
+  let left = 0;
+  let right = numbers.length - 1;
+
+  while (left < right) {
+    const sum = numbers[left] + numbers[right];
+
+    if (sum === target) return [numbers[left], numbers[right]];
+
+    if (sum < target) {
+      left++;
+    } else {
+      right--;
+    }
+  }
+
+  return null;
+}
+
+console.log(findPair([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 13)); // [3, 10]
+```
+
+Time O(n). Extra space O(1).
+
+## Recursion, Fibonacci, and memoization
+
+#Ans 13) Recursion and the call stack
+
+In the first snippet, `n--` evaluates to the original value of `n` before decrementing the current call's variable. Every recursive call receives `5`, so none reaches the base case. The stack fills until the engine throws a `RangeError`. Passing `n - 1` would move each call toward zero.
+
+In the second snippet, `i++` increases the counter, so `i >= 0` stays true. The loop runs within one function call and does not add a stack frame per iteration. Use `i--` and `i > 0` to count down to 1.
+
+#Ans 14) Print in ascending and descending order
+
+Log before the recursive call for descending order. Log after the call returns for ascending order.
+
+```js
+function printDescending(n) {
+  if (n === 0) return;
+
+  console.log(n);
+  printDescending(n - 1);
+}
+
+function printAscending(n) {
+  if (n === 0) return;
+
+  printAscending(n - 1);
+  console.log(n);
+}
+
+printDescending(5); // 5 4 3 2 1
+printAscending(5);  // 1 2 3 4 5
+```
+
+Each function takes O(n) time and O(n) space for the call stack.
+
+#Ans 15) Sum the first n natural numbers
+
+Add the current number to the sum for `n - 1`. The sum for zero terms is zero.
+
+```js
+function sumNaturalNumbers(n) {
+  if (n === 0) return 0;
+
+  return n + sumNaturalNumbers(n - 1);
+}
+
+console.log(sumNaturalNumbers(10)); // 55
+```
+
+Time O(n). The call stack takes O(n) space.
+
+#Ans 16) Iterative Fibonacci variations
+
+### Return the first n numbers
+
+```js
+function fibonacciSequence(n) {
+  if (n === 0) return [];
   if (n === 1) return [0];
 
-  let fiboNum = [0, 1];
-  for (let a = 2; a < n; a++) {
-    fiboNum.push(fiboNum[a - 2] + fiboNum[a - 1]);
+  const sequence = [0, 1];
+
+  for (let index = 2; index < n; index++) {
+    sequence.push(sequence[index - 2] + sequence[index - 1]);
   }
-  return fiboNum;
-};
 
-console.log(fiboNumber(10));
+  return sequence;
+}
 
---TC: O(n)
---SC: O(n)
+console.log(fibonacciSequence(10)); // [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+```
 
->>2)
+Time O(n). The result takes O(n) space.
 
-const getFiboNumber = (n) => {
-  if (n < 0) return null;
+### Return the number at position n
+
+```js
+function fibonacciAtPosition(n) {
+  if (n < 1) return null;
   if (n === 1) return 0;
-  if (n === 2) return 1;
 
-  let prev = 0;
-  let curr = 1;
+  let previous = 0;
+  let current = 1;
 
-  for (let a = 3; a <= n; a++) {
-    let temp = prev + curr;
-    prev = curr;
-    curr = temp;
+  for (let position = 3; position <= n; position++) {
+    const next = previous + current;
+    previous = current;
+    current = next;
   }
-  return curr;
-};
 
-console.log(getFiboNumber(n));
+  return current;
+}
 
+console.log(fibonacciAtPosition(10)); // 34
+```
 
---TC: O(n)
---SC: O(1)
+Time O(n). Extra space O(1).
 
->>3)
-let n = 34;
+### Find the first position of a value
 
-const positionOfFiboNum = (n) => {
-  if (n < 0) return "Invalid Number";
-  if (n === 0) return 1;
-  if (n === 1) return 2;
-  let prev = 0;
-  let curr = 1;
+```js
+function fibonacciPosition(value) {
+  if (value === 0) return 1;
+
+  let previous = 0;
+  let current = 1;
   let position = 2;
-  while (curr < n) {
-    let temp = prev + curr;
-    prev = curr;
-    curr = temp;
+
+  while (current < value) {
+    const next = previous + current;
+    previous = current;
+    current = next;
     position++;
   }
 
-  return curr === n ? position : "Not a Fibonacci Number";
-};
-
-console.log(positionOfFiboNum(n));
-
---TC: O(n)
---SC: O(1)
-
->>4)
-let n = 10;
-
-const sumOfFiboNum = (n) => {
-  if (n <= 0) return null;
-  if (n === 1) return 0;
-  if (n === 2) return 1;
-
-  let prev = 0;
-  let curr = 1;
-  let sum = prev + curr;
-
-  for (let a = 3; a <= n; a++) {
-    let temp = prev+curr;
-    prev = curr;
-    curr = temp;
-    sum += curr;
-  }
-  return sum;
-};
-
-console.log(sumOfFiboNum(n));
-
-#Ans 11) Memoization
-Memoization is an optimization technique used to speed up programs by saving time. It works by storing the
-results of function calls in a cache. When the function is called again with the same inputs, it gets the
-result from the cache instead of running the function again. This helps save time and system resources.
-
-In simple words, memoization means storing the result in a cache so that if the user asks for the same thing
-again, the program can return the saved result instead of calculating it again.
-
-#Ans 12) Recursion vs Loop (Call Stack)
-The first code uses recursion, and the second uses a loop — and they behave very differently under the hood.
-
---- Loops vs Recursion in JavaScript
-
-In JavaScript, loops like for, while, or do-while run inside a single function call. No matter how many times the loop executes,
-it doesn't add new function calls to the stack. That makes loops memory-efficient, fast, and safe from stack overflow.
-They are ideal for simple, repetitive tasks like printing, counting, or iterating over arrays because they maintain a single
-stack frame throughout execution.
-
-In contrast, recursion creates a new function call for every step. So if the input size is large (for example, recurse(100000)),
-it results in too many function calls, which can exceed the call stack limit and crash the program with a 👉 "Maximum call stack size
-exceeded" error.
-
-Most browsers have a call stack size limit ranging from ~10,000 to 100,000 calls, depending on the engine and environment.
-Recursion is great for problems like tree traversal, divide-and-conquer algorithms, and deeply nested structures.
-However, JavaScript does not support Tail Call Optimization in most engines, so for large input sizes, loops are preferred for
-performance, safety, and reliability.
-
->👇
-The JavaScript engine (like V8 in Chrome/Node.js, SpiderMonkey in Firefox, JavaScriptCore in Safari) has a call stack limit
-of usually around 10,000 to 20,000 function calls.
-
-#Ans 13) Sorting Algorithms
-
->>Bubble Sort
----Bubble Sort keeps swapping adjacent numbers (if they are in the wrong order) so that the bigger ones bubble to the end.
-function bubbleSort(arr) {
-  for (let a = 0; a < arr.length; a++) {
-    let isSort=false;
-    for (let b = 0; b < arr.length-1-a; b++) {
-      if (arr[b] > arr[b + 1]) {
-        let temp = arr[b];
-        arr[b] = arr[b + 1];
-        arr[b + 1] = temp;
-        isSort=true;
-      }
-    }
-    if(!isSort){
-        break;
-    }
-  }
-  return arr;
+  return current === value ? position : "Not a Fibonacci number";
 }
-let arr = [2, 78, 9, 23, 3, -5, 0, 95, 1, 54, 77, -88];
-console.log(bubbleSort(arr));
 
---TC: O(n²)
---SC: O(1)
+console.log(fibonacciPosition(34)); // 10
+console.log(fibonacciPosition(1));  // 2
+```
 
->>Selection Sort
----Selection Sort repeatedly finds the smallest element from the unsorted part and swaps it into the correct position.
-let selectionSort = (arr) => {
-  for(let a=0; a<arr.length-1; a++){
-    let minValue=a;
-    for(let b=a+1; b<arr.length; b++){
-      if(arr[b]<arr[minValue]){
-        minValue=b;
-      }
-    }
-    if(minValue !== a){
-      let temp=arr[minValue];
-      arr[minValue]=arr[a];
-      arr[a]=temp;
-    }
-  }
-  return arr;
-};
+Time O(k), where k is the number of terms examined. Extra space O(1).
 
-console.log(selectionSort(arr));
+### Sum the first n numbers
 
---TC: O(n²)
---SC: O(1)
+```js
+function sumFibonacciNumbers(n) {
+  let previous = 0;
+  let current = 1;
+  let sum = 0;
 
-
->>Insertion Sort
->In insertion sort, we check one element at a time, compare it with the previous elements, and place it in its correct position.
-let insertionSort = (arr) => {
-  for (let i = 1; i < arr.length; i++) {
-    let current = arr[i];
-    let a = i - 1;
-    while (a >= 0 && arr[a] > current) {
-      arr[a + 1] = arr[a];
-      a--;
-    }
-    arr[a + 1] = current;
-  }
-  return arr;
-};
-
-console.log(insertionSort(arr));
-
---TC: O(n²)
---SC: O(1)
-
-#Ans 14) Merge Two Sorted Arrays
-
-let arrayOne = [3, 5, 8, 9, 89, 92];
-let arrayTwo = [1, 6, 34, 67, 90, 95, 102, 999];
-
-let mergeArray = (arrayOne, arrayTwo) => {
-  let a = 0;
-  let b = 0;
-  let store = [];
-  while (a < arrayOne.length && b < arrayTwo.length) {
-    if (arrayOne[a] < arrayTwo[b]) {
-      store.push(arrayOne[a]);
-      a++;
-    } else {
-      store.push(arrayTwo[b]);
-      b++;
-    }
+  for (let index = 0; index < n; index++) {
+    sum += previous;
+    const next = previous + current;
+    previous = current;
+    current = next;
   }
 
-  while (a < arrayOne.length) {
-    store.push(arrayOne[a]);
-    a++;
-  }
+  return sum;
+}
 
-  while (b < arrayTwo.length) {
-    store.push(arrayTwo[b]);
-    b++;
-  }
+console.log(sumFibonacciNumbers(10)); // 88
+```
 
-  return store;
-};
+Time O(n). Extra space O(1).
 
-console.log(mergeArray(arrayOne, arrayTwo));
+#Ans 17) Recursive Fibonacci sequence
 
-- Time Complexity: O(n + m) — where n and m are the lengths of the two arrays
-- Space Complexity: O(n + m)
+Generate the first `n - 1` numbers, then append the sum of the last two.
 
-#Ans 15) Binary Search
-let arr = [2, 5, 14, 25, 67, 89, 103, 117, 150];
-let target = 25;
-
-let binarySearch = (arr, target) => {
-  let first = 0;
-  let last = arr.length - 1;
-
-  while (first <= last) {
-    let mid = Math.floor(first + (last - first) / 2);
-    if (arr[mid] === target) return mid;
-    else if (arr[mid] < target) {
-      first = mid + 1;
-    } else {
-      last = mid - 1;
-    }
-  }
-  return -1;
-};
-
-console.log(binarySearch(arr, target));
-
-- Time Complexity: O(log n)
-- Space Complexity: O(1)
-
-#Ans 16) Print N to 1 and 1 to N (Recursion)
->>N to One
-
-let nToOne = (n) => {
-  if (n === 0) return;
-  console.log(n);
-  nToOne(n - 1);
-};
-
-nToOne(5);
-
->>One To N
-
-let OneToN = (n) => {
-  if (n === 0) return;
-  OneToN(n - 1);
-  console.log(n);
-};
-
-OneToN(5);
-
-- Time Complexity: O(n)
-- Space Complexity: O(n) — due to recursive call stack
-
-#Ans 17) Sum of First N Natural Numbers (Recursion)
-
-let sumNumbers = (n) => {
-  if (n === 0) return 0;
-  return n + sumNumbers(n - 1);
-};
-
-console.log(sumNumbers(10));
-
-- Time Complexity: O(n)
-- Space Complexity: O(n) — due to recursive call stack
-
-#Ans 18) Fibonacci Without a Loop (Recursion)
-let fiboNumber = (n) => {
-  if (n <= 0) return [];
+```js
+function fibonacciSequence(n) {
+  if (n === 0) return [];
   if (n === 1) return [0];
   if (n === 2) return [0, 1];
 
-  let print = fiboNumber(n - 1);
-  print.push(print[print.length - 2] + print[print.length - 1]);
-  return print;
-};
+  const sequence = fibonacciSequence(n - 1);
+  const lastIndex = sequence.length - 1;
+  sequence.push(sequence[lastIndex - 1] + sequence[lastIndex]);
 
-console.log(fiboNumber(10));
+  return sequence;
+}
 
-- Time Complexity: O(n)
-- Space Complexity: O(n) — due to recursive call stack and returned array
+console.log(fibonacciSequence(10)); // [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+```
 
+Time O(n). The call stack and returned array each take O(n) space.
+
+#Ans 18) Memoization
+
+Memoization caches the result of a function call so later calls with the same inputs can reuse it. It helps when a function repeats expensive work for the same inputs, such as solving overlapping subproblems in a recursive Fibonacci calculation. The cache trades extra memory for fewer repeated calculations.
 */

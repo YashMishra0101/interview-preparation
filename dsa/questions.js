@@ -1,141 +1,126 @@
 /*
-# 📊 DSA Questions — Arrays, Strings, Sorting, Searching & Recursion
+# DSA Interview Questions
 
-# Note (Very Important) 🤚
-> This section covers DSA (Data Structures & Algorithms) problems commonly asked in coding rounds and interviews.
-> Questions include Arrays, Strings, Sorting Algorithms, Searching, Recursion, and more.
-> For each problem, try to solve it yourself first before checking the answers file.
+> Try each problem before checking the matching entry in answers.js.
 
 --Total: 18 Questions
 
-#1) Given an array of integers, calculate the total of all its values.
+## Arrays
 
-let arr=[10,20,30,40,50];
+# 1) How do you calculate the sum of an array of integers?
 
-#2) Find the largest value in an array.
+const numbers = [10, 20, 30, 40, 50];
 
-let arr=[10,20,78,30,85,40,50,];
+# 2) How do you find the largest value in a nonempty array of numbers?
 
-#3) Find the lowest value in the array.
+const numbers = [10, 20, 78, 30, 85, 40, 50];
 
-let arr=[10,20,78,4,30,85,40,50,];
+# 3) How do you find the smallest value in a nonempty array of numbers?
 
-#4) Find the first and second maximum values from the array. Create a solution that can find the first and second maximum values from the arrays given below:
-let arr1 = [10, 20, 78, 4, 30, 85, 40, 50, 80, 86, 99, 87, 89, 9, 98, 99];
-let arr2 = [50, 50, 50, 50];
-let arr3 = [99, 99, 99, 89, 87];
+const numbers = [10, 20, 78, 4, 30, 85, 40, 50];
 
-#5) Reverse the array.
+# 4) How do you find the largest and second-largest distinct values in a nonempty array of integers?
 
-let arr=[1,2,3,4,5,6,7,8,9,10,11,12];
-let arr2=[0,45,98,1,33,1,-7,55];
+Return `null` for the second-largest value if the array contains only one distinct value.
 
-#6) Put 0s on the left and 1s on the right side.
+const numbers = [10, 20, 78, 4, 30, 85, 40, 50, 80, 86, 99, 87, 89, 9, 98, 99];
+const allEqual = [50, 50, 50, 50];
+const repeatedMaximum = [99, 99, 99, 89, 87];
 
-let arr=[0,0,1,0,1,0,1,1,0,1,0]
+# 5) How do you reverse an array in place, and how do you create a reversed copy?
 
-#7) Check whether the string is a palindrome or not.
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+const mixed = [0, 45, 98, 1, 33, 1, -7, 55];
 
-let a="abcdef";
+# 6) How do you move all zeros to the left and all ones to the right in a binary array?
 
-#8) Find two numbers in a sorted array whose sum equals the "target" using two pointers. Your target is 13 and the array is sorted.
+const bits = [0, 0, 1, 0, 1, 0, 1, 1, 0, 1, 0];
 
-let arr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+## Strings
 
-#9) Count how many times each character repeats in a string. (This is a Frequency Counter pattern.)
+# 7) How do you check whether a string is a palindrome?
 
-let str = "zZabcdedcjbAeeee";
+Assume ASCII input and compare characters exactly, including case.
 
-#10) Fibonacci Series — 4 Variations
+const text = "abcdef";
 
->Q1. Write a function to print the first `n` Fibonacci numbers.
-Example:
-Input: `n = 10`
-Output: `[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]`
+# 8) How do you count how often each character appears in a string?
 
----
+Assume ASCII input and count uppercase and lowercase forms of the same letter together.
 
->Q2. Write a function to return the Fibonacci number at the `n`th position.
-Example:
-Input: `n = 10`
-Output: `34`
+const text = "zZabcdedcjbAeeee";
 
----
+## Sorting and searching
 
->Q3. Write a function to return the position of a given number in the Fibonacci sequence. If the number is not part of the Fibonacci series, return `"Not a Fibonacci number"`.
-Example:
-Input: `num = 34`
-Output: `10`
+# 9) How do you merge two arrays sorted in ascending order into a single sorted array?
 
->Q4. Write a function to return the sum of first n Fibonacci numbers.
-Example:
-Input: n = 10
-Output: 88
-Explanation: 0 + 1 + 1 + 2 + 3 + 5 + 8 + 13 + 21 + 34 = 88
+const first = [3, 5, 8, 9, 89, 92];
+const second = [1, 6, 34, 67, 90, 95, 102, 999];
 
-#11) What is Memoization?
+# 10) How do you sort an array in ascending order using bubble sort, selection sort, insertion sort, or merge sort?
 
-#12) Why does the first code throw a "Maximum call stack size exceeded" error while the second code runs infinitely without crashing, even though both are designed to run continuously?
+const numbers = [2, 78, 9, 23, 3, -5, 0, 95, 1, 54, 77, -88];
 
----Context:
+# 11) How do you use binary search to find a target in an array of distinct integers sorted in ascending order?
 
->>Recursion
-Recursion is a programming technique in which a function calls itself to solve a problem by breaking it down into smaller subproblems, continuing until a base case is reached.
+Return the zero-based index of the target if it is present. Otherwise, return `-1`.
 
->>Backtracking
-Backtracking is a method where we try all the possible options. If one option doesn't lead to a valid solution, we go back and try another option.
-We keep doing this until we find the correct solution.
---or--
-Backtracking is an algorithmic technique built on top of recursion. It's used to search for all possible solutions by exploring paths,
-and if one path fails, we backtrack and try another.
+const numbers = [2, 5, 14, 25, 67, 89, 103, 117, 150];
+const target = 25;
 
-let test = (n) => {
-if (n===0) return;
-console.log("hello ji");
-test(n--)
-};
+# 12) How do you use two pointers to find two values in a sorted array that add up to a target?
 
-test(5);
+Assume ascending order and use two different positions. Return any matching pair, or `null` if none exists.
 
+const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const target = 13;
 
-let testTwo = (n) => {
-for(let a=n; a>-1; a++){
-    console.log("Hello ji");
+## Recursion, Fibonacci, and memoization
+
+# 13) Why does the first snippet overflow the call stack, while the second keeps looping?
+
+Analyze these snippets without running them.
+
+```js
+function recursiveCountdown(n) {
+  if (n === 0) return;
+  console.log(n);
+  recursiveCountdown(n--);
 }
-};
 
-testTwo(5);
+recursiveCountdown(5);
+```
 
-#13) Sort the array using Bubble Sort, Selection Sort, Insertion Sort, or Merge Sort.
-let arr = [2, 78, 9, 23, 3, -5, 0, 95, 1, 54, 77, -88];
+```js
+function loopCountdown(n) {
+  for (let i = n; i >= 0; i++) {
+    console.log(i);
+  }
+}
 
-#14) Merge two sorted arrays.
-let arrayOne = [3, 5, 8, 9, 89, 92];
-let arrayTwo = [1, 6, 34, 67, 90, 95, 102, 999];
+loopCountdown(5);
+```
 
-#15) You are given a sorted array of distinct integers in ascending order and a target value. Implement the binary search algorithm to return the index of the target if it is present in the array. If it is not present, return -1.
-let target = 25;
-let arr = [2, 5, 14, 25, 67, 89, 103, 117, 150];
+# 14) How do you print the numbers from n down to 1 and from 1 up to n without using loops?
 
-#16) Write a function to print numbers from n to 1 and from 1 to n without using a loop.
-Example 1 (n to 1):
-Input: n = 5
-Output: 5 4 3 2 1
+For `n = 5`, the outputs are `5 4 3 2 1` and `1 2 3 4 5`. Assume `n` is a nonnegative integer.
 
-Example 2 (1 to n):
-Input: n = 5
-Output: 1 2 3 4 5
+# 15) How do you calculate the sum of the first n natural numbers without using a loop?
 
-#17) Write a function to calculate the sum of the first n natural numbers without using a loop.
-Example:
-Input: n = 10
-Output: 55
-Explanation: 1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = 55
+For `n = 10`, return `55`. Assume `n` is a nonnegative integer.
 
-#18) Write a function to print Fibonacci numbers up to n without using a loop.
-Example:
-Input: n = 10
-Output: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
-Explanation: Each number is the sum of the previous two numbers.
+# 16) How do you work with the Fibonacci sequence using iteration?
 
+Use one-based positions, starting with `0, 1, 1, 2, ...`. Assume nonnegative integer inputs and that the requested results fit within JavaScript's safe integer range.
+
+1. Return the first `n` Fibonacci numbers. For `n = 10`, return `[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]`.
+2. Return the number at position `n`. For `n = 10`, return `34`. Return `null` if the position is less than 1.
+3. Return the first position at which a value appears. For `34`, return `10`. If the value is absent, return `"Not a Fibonacci number"`.
+4. Return the sum of the first `n` Fibonacci numbers. For `n = 10`, return `88`.
+
+# 17) How do you generate the first n Fibonacci numbers using recursion?
+
+For `n = 10`, return `[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]`. Assume `n` is a nonnegative integer and the generated values fit within JavaScript's safe integer range.
+
+# 18) What is memoization, and when does it help?
 */

@@ -1,54 +1,34 @@
 /*
-#1)Sorting in JavaScript
+# DSA Basic Notes
 
-1. Sorting helps in arranging elements in ascending or descending order, finding smallest and greatest elements  
-  => Sorting is used to organize data systematically.
+## Sorting in JavaScript
 
-2. By default, `sort()` converts array elements to strings and sorts them alphabetically.  
-  =>  The default behavior of `sort()` is string-based sorting.
+Sorting puts values in a defined order, such as ascending numerical order or shortest word first.
 
-3. If we need to sort numbers, we must use a comparison function because, by default, `sort()` treats numbers as strings.  
-  => Without a comparison function, numbers like `[100, 2, 50]` converted into string for that we need to use comparison 
-  operator.
+### Default sort order
 
-4. Sorting modifies the original array.  
-  => The `sort()` method mutates the original array. If you want to keep the original array unchanged, 
-  use `.slice()` to create a copy before sorting.
+`Array.prototype.sort()` compares values as strings by default, using UTF-16 code unit order. For example, `[100, 2, 50].sort()` returns `[100, 2, 50]` because `"100"` comes before `"2"`. The original values remain numbers.
 
-5. By default, uppercase letters are sorted before lowercase letters.  
-  => This is due to the Unicode values of characters (uppercase letters have lower values than lowercase ones).
+For basic Latin letters, uppercase letters sort before lowercase letters under the default comparison. Locale-aware alphabetical ordering can use a comparator such as `(a, b) => a.localeCompare(b)`.
 
+### Comparator functions and mutation
 
->>About Unicode Value
+A comparator returns a negative value to put `a` before `b`, a positive value to put `b` before `a`, or zero to treat them as equal for sorting.
 
-Every character (like A, B, C, D), every emoji, and every currency symbol has a unique Unicode value that helps the computer understand 
-them. When we put any number inside double quotes or single quotes, it becomes a string. At this point, the number is no longer 
-treated as a number but as a string with its own Unicode value.  
+`sort()` mutates the array and returns the same array. To preserve the input, make a shallow copy before sorting.
 
-When we use the `.sort()` method directly on strings, they are arranged based on their Unicode values, not as numbers.  
+```js
+const numbers = [18, 6, 4, 1, 0];
+const ascending = numbers.slice().sort((a, b) => a - b);
+const descending = numbers.slice().sort((a, b) => b - a);
 
-Even if we use pure numbers inside an array and then apply `.sort()`, the numbers are temporarily converted into strings during 
-sorting. This is why they are arranged according to their Unicode values instead of numerically.  
+const words = ["apple", "bat", "banana"];
+const shortestFirst = words.slice().sort((a, b) => a.length - b.length);
+```
 
-To avoid this and ensure proper numerical sorting, we need to use a comparator function in `.sort()`, so the values are treated 
-as numbers instead of strings.  
+## Recursion and backtracking
 
->> Comparator Functions in Sorting
+A recursive function calls itself on a smaller subproblem. A base case stops the calls. Each recursive step must move toward that base case.
 
-When working with sorting in JavaScript, comparator functions use comparison logic to determine order. These can be 
-customized based on your requirements.
-
-- Numerical Sorting:
-
-  let numbers = [18, 6, 4, 1, 0];
-  
-  numbers.sort((a, b) => a - b); // Ascending order
-
-  numbers.sort((a, b) => b - a); // Descending Order:
-
-- Custom Sorting (e.g., by string length):
-
-  let words = ["apple", "bat", "banana"];
-  words.sort((a, b) => a.length - b.length); // Shortest to longest
-
+Backtracking explores choices one at a time. When a choice cannot lead to a solution, the algorithm undoes it and tries another. Recursion is one way to implement backtracking.
 */

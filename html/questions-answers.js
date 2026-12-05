@@ -1,192 +1,57 @@
 /*
-# 👁️ Most Asked Questions in HTML for Freshers and Entry-Level Jobs 🧑‍💻  
+# HTML Interview Questions and Answers
 
-## Note 🤚  
+--Total: 15 Questions
 
-> This is for Interview Preparation purposes, not for learning HTML from scratch. Make sure you first learn HTML.  
+# 1) How do HTML input types such as `email`, `tel`, and `date` help users fill out forms?
 
-> I have covered the Most Frequently asked HTML questions and Concepts for Entry-Level and Fresher job interviews. Since HTML is only a small part of most interviews, I’ve focused on the Most Important topics and Questions. This should be sufficient for entry-level roles and for job interviews.  
-
--- 💻 Total Questions : 18
-
-# 1) How to apply a comment in HTML?
-Ans :
-
-Syntax: <!-- Your comment goes here -->
-Anything inside the `<!--    -->` tags is treated as a comment, meaning it won't be rendered on the webpage.>
-
-
-# 2) What is the difference between HTML (HyperText Markup Language) and HTML5 (HTML5 is the latest version of HTML)?
-Ans :
-
- 1)
- HTML: Uses a long and complex doctype declaration. : <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
- HTML5: A simplified, shorter doctype declaration. : <!DOCTYPE html>
- 2)
- HTML: Does not have dedicated semantic tags, leading to overuse of div tags.
- HTML5: Introduced semantic elements like <header>, <footer>, <section>, <article>, etc which improve code
- readability and SEO.
- 3)
- HTML: Requires third-party plugins like Flash for multimedia (audio, video).
- HTML5: Natively supports multimedia with the <audio> and <video> tags.
- 4) 
- HTML: Limited input types (text, password, etc.).
- HTML5: New input types like date, email, number, range, etc., making form validation easier.
- HTML5 introduced new input types (like tel, email, date, etc.) that are optimized for mobile devices. 
- For example, the tel input type brings up the numeric keypad on mobile devices, making it easier for users to enter phone numbers.
- <input type="tel" placeholder="Enter your phone number">
-
---List of HTML5 Input Types Introduced in HTML5 (Not Present in Previous Versions):
-
-1. `<input type="email">`
-2. `<input type="url">`
-3. `<input type="tel">`
-4. `<input type="number">`
-5. `<input type="range">`
-6. `<input type="search">`
-7. `<input type="time">`
-8. `<input type="datetime-local">`
-9. `<input type="month">`
-10. `<input type="week">`
-11. `<input type="date">`
-12. `<input type="color">`
-
- 5)
- Mobile Optimization in HTML5 
- Html:HTML was not designed with the increasing use of mobile phones in mind, leading
- to poor experiences on mobile devices (like having to zoom in to read text).  
- HTML5:HTML5 introduced elements and attributes (like <meta> tags) that made it easier to create responsive layouts. 
-Responsive design ensures that websites adapt to different screen sizes and orientations.
-
-<meta name="viewport" content="width=device-width, initial-scale=1.0"> -- 🤚This 
-
---Controls the layout of the page on mobile browsers. It tells the browser how to scale the page, making it responsive.
-
-1. Setting the Width: It makes the page’s width match the device’s screen width, so the site fits properly on any screen size.
-  
-2. Adjusting Zoom Level: The `initial-scale=1.0` part ensures that the page is not zoomed in or out on mobile, making it easier to read without manually resizing.
-
-
-# 3) What is the difference between HTML and XHTML?
 Ans:
 
-XHTML stands for Extensible Hypertext Markup Language. It’s a combination of HTML and XML (Extensible Markup Language). 
-It was developed to make HTML more strict and well-structured, like XML. It enforces strict rules, like:
+Input types help browsers present suitable controls and provide built-in validation where applicable.
 
-- Tags must always be properly closed (e.g., `<br />` instead of `<br>`).
-- Elements must be written in lowercase.
-- Attributes must be enclosed in double quotes (e.g., `type="text"`).
-- Built-in support for audio, video in html5, No built-in multimedia support in xhtml, requires plugins like Flash
+- `type="email"` checks whether a nonempty value has the shape of an email address.
+- `type="tel"` can show a phone keypad on mobile devices. Use a `pattern` if you need to enforce a specific format.
+- `type="date"` lets the browser present a date input, typically with a date picker.
 
--- Differences Between HTML5 and XHTML:
+<label for="phone">Phone number</label>
+<input id="phone" name="phone" type="tel">
 
-| Feature                  | HTML5                                         | XHTML                                         |
-|--------------------------|---------------------------------------------------|---------------------------------------------------|
-| Syntax Rules          | More flexible, you can skip closing some tags    | Very strict, all tags must be closed properly     |
-| Case Sensitivity      | Tag names are not case-sensitive (`<DIV>` = `<div>`) | Tag names must be in lowercase (`<div>`, not `<DIV>`) |
-| Error Handling        | More forgiving, browsers try to fix your errors  | Very strict, browsers won't display pages with errors |
-| Doctype Declaration   | Simple and short: `<!DOCTYPE html>`              | Complex and longer: `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">` |
-| Multimedia Support    | Built-in support for audio, video, and canvas    | No built-in multimedia support, requires plugins like Flash. |
-| Browser Compatibility | Designed to be compatible with modern browsers and mobile devices | Limited Browser Support older browsers.     |
+# 2) What does `<!DOCTYPE html>` do, and what happens if you omit it?
 
-XHTML was developed before HTML5. XHTML, short for Extensible Hypertext Markup Language, was introduced in 2000 as an 
-effort to make HTML more strict and compatible with XML and HTML5 came later, officially introduced in 2014.
-
-# 4) What is the role of DOCTYPE in HTML, and what happens if we remove the <!DOCTYPE html> from the HTML?
 Ans:
 
-The `DOCTYPE` declaration is used to tell the browser which version of HTML you are using in your document. 
-It is important because it helps the browser render the page according to the current version of HTML.
+Place `<!DOCTYPE html>` at the beginning of an HTML document to use standards mode. Omitting it in a typical page causes the browser to use quirks mode, which preserves legacy layout behavior and can render the same CSS differently.
 
-In simpler terms, the `DOCTYPE` acts like a signal to the browser to handle your HTML code in a proper 
-and consistent way.
+# 3) What belongs in the `<head>` and `<body>`, and where can you load an external script?
 
-HTML5 Simplified: The DOCTYPE declaration for HTML5 is very simple: 
-   ```html
-   <!DOCTYPE html>
-   ```
-   This one line tells the browser you're using HTML5, and it's backward compatible with older HTML versions, so you don’t have to 
-   worry much about browser inconsistencies.
-
---Other version example , just for the Knowledge  :  
-
-XHTML 1.0 Strict: <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-XHTML 1.0 Transitional:<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-HTML 4.01 Frameset:<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
-HTML5 (Simple & Clean):<!DOCTYPE html>
-
->What if we remove it ?
-
-If we remove <!DOCTYPE html> from an HTML document, the browser can still render the webpage. However, without the doctype, the browser 
-will switch to "Quirks mode", where it uses outdated rendering rules from older versions of HTML. This can cause several issues:
-
-1. CSS and JavaScript may not work properly: Modern CSS and JavaScript features might behave unexpectedly or fail to work.   
-2. SEO-related issues: Search engines may not interpret the page correctly, leading to poor rankings.   
-3. Cross-browser compatibility issues: The page may render differently across browsers, causing inconsistencies.   
-
-# 5) What are the differences between head and body in HTML, and where should we place the JS link reference?
 Ans:
 
-    The<head> element is where you place meta-information (information about the document) are present.
-    For example, <title>, <meta>, <link>, <script> , <style> are normally kept under head element.
-       
-    The <body> element is where you place the actual
-    content of your HTML web page. For example,
-    <div>, <h1>, <p>, <img>, <a> are normally kept
-    under body element. 
+The `<head>` contains document metadata and resources such as the title, stylesheets, and scripts. The `<body>` contains the page content, such as headings, text, images, and links.
 
->Two way to add JS Link 
+<head>
+  <script src="your-script.js" defer></script>
+</head>
 
-1. In the `<head>` section (before the closing `</head>` tag)
-   - This ensures that the script is loaded before the page content is rendered. However, this can delay the display of the page, especially if the script is large or slow to load.
-   - You can use the `defer` attribute to avoid blocking the page rendering:
+For an external classic script, `defer` lets the browser download it while parsing HTML and run it after parsing, before `DOMContentLoaded`. Use `async` when the script can run independently as soon as it is ready. A regular script near the end of `<body>` runs after the preceding markup has been parsed.
 
-    <head>
-      <script src="your-script.js" defer></script>
-    </head>
-     
-   - The `defer` attribute ensures that the script is executed after the HTML has been fully parsed.
+# 4) What is the purpose of the `<title>` element?
 
-2. Before the closing `</body>` tag
-   - Placing the script here ensures that the HTML is loaded first, so the page content displays before the JavaScript is executed. 
-     This is a common practice to prevent blocking the page rendering.
-     <body>
-       <!-- Your page content -->
-       <script src="your-script.js"></script>
-     </body>
-     
-> Where to Place JavaScript in HTML (Industry Practice)
-
-- Place JavaScript Links: Just before the closing `</body>` tag.
-  
-- Reasons:
-  1. Improves Page Load Speed: HTML content loads first, making the page appear faster.
-  2. Enhances User Experience: Content is visible and interactive sooner.
-  3. Prevents Blocking: Avoids "render-blocking" issues caused by JavaScript in the `<head>`.
-
-- Exception: `async`/`defer`
-   - `async`:  When you add the async attribute, the script is downloaded in the background while the rest of the page continues to load. Once the script is fully downloaded, it will execute immediately,potentially before the page is fully loaded.
-   - `defer`: The defer attribute also downloads the script in the background, but it waits to execute the script until the entire page has finished loading. This ensures that the script runs after the page content is fully available.
-
-For most cases, placing JavaScript just before `</body>` remains the preferred industry practice.
-
-# 6) What is the title tag and what is its importance?
 Ans:
 
 =>For adding title 
   SEO: Search engines use the title as the main heading for search results.
   Bookmarks/Favorites: When a user bookmarks or adds a webpage to favorites, the <title> tag is used as the default name.
 
-# 7) What is a meta tag? Name some common ones.
+# 5) What does the `<meta>` element do? Give a few common examples.
+
 Ans:
 
 A meta tag is an HTML element used to provide metadata (information about the webpage) to browsers and search engines. Meta tags 
 are placed inside the <head> section of an HTML document and help control how the webpage is displayed.
 
-    <meta charset="UTF-8">`
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="A brief description of the webpage.">
-    <meta name="keywords" content="HTML, CSS, JavaScript, Web Development">
 
 1. `<meta charset="UTF-8">`
 Purpose: Specifies the character encoding for the HTML document. UTF-8 is the most widely used character encoding that supports
@@ -202,13 +67,8 @@ making it responsive.
 Purpose: Provides a short description of the webpage. Search engines like Google use this meta tag to display a summary in search results.
 Use: Improves SEO by helping search engines understand what your page is about and can increase click-through rates.
 
-4. `<meta name="keywords" content="HTML, CSS, JavaScript, Web Development">`
-Purpose: Lists keywords relevant to the content of the page. Search engines can use these keywords to understand the context of the
-page, though it’s less significant in modern SEO.
-Use: Provides a way to target specific search terms for SEO purposes (though modern SEO relies less on this).
+# 6) What is the difference between an HTML tag, an element, and its content?
 
-
-# 8) What are tags, content, and elements in HTML?
 Ans:
 
                   Opening Tag        Closing Tag  
@@ -222,7 +82,9 @@ Ans:
                           HTML Element 
   (A combination of an opening tag, closing tag and content is called an HTML element.)                       
          
-# 9) What are block and inline tags? What are the div and span tags?
+
+# 7) How do block and inline elements behave by default, and when would you use `<div>` or `<span>`?
+
 Ans:
 
 Block tags : Block tags take up the full width of their container by default.
@@ -237,7 +99,7 @@ Span is an inline element, It only occupies as much space as its content require
 manipulating small pieces of content within other elements.
 
 --IMP
-We can set the height and width of block elements but we can not set height and width of inline element.
+Width and height apply to block boxes. They do not apply to non-replaced inline boxes such as a default <span>. Inline replaced elements such as <img> can have width and height.
 
 However, if you need to set width and height on an inline element, you can change its display property to
 inline-block or block. This allows inline elements to behave like block elements in terms of layout properties.
@@ -270,7 +132,8 @@ inline-block or block. This allows inline elements to behave like block elements
 9. `<code>` - Displays code snippets inline.
 10. `<i>` - Italicizes text (often used for stylistic purposes). 
 
-# 10) What is the anchor tag?
+# 8) What is an anchor element, and how do you use it to create a link?
+
 Ans:
 
 With the help of the **anchor (`<a>`) tag, we can create hyperlinks using the `href` attribute, which is placed 
@@ -281,26 +144,26 @@ Example:
 
 <a href="https://www.example.com" target="_blank">Visit Example in New Tab</a>
 
+# 9) What are the `<em>`, `<hr>`, and `<img>` elements used for?
 
-# 11)About em , hr and img tag
 Ans:
 
-- `<em>`(emphasis): Makes text italic to show it’s important.
+- `<em>`(emphasis): Marks stress emphasis. Browsers typically display it in italics.
 
  -- <p>This is <em>very important</em> information.</p>
  
-- `<hr>`: Adds a horizontal line to separate sections of content.
+- `<hr>`: Marks a thematic break, often displayed as a horizontal line.
 --
   <p>First Section</p>
   <hr>
   <p>Second Section</p>
 --
-- `<img>`: With the help of img we can display an image using the src attribute, and the alt attribute displays the image 
-description, which appears if the image fails to load.
+- `<img>`: Embeds an image using src. The alt attribute supplies a text alternative, which assistive technology can read and browsers can show if the image fails to load.
  
  -- <img src="image.jpg" alt="A description of the image">
 
-# 12) What are semantic tags?
+# 10) What are semantic HTML elements, and why are they useful?
+
 Ans:
 
 A semantic element clearly describes its meaning to both the Browser and the Developers.
@@ -328,82 +191,34 @@ A semantic element clearly describes its meaning to both the Browser and the Dev
 
 - `<details>`: Creates a collapsible section where users can click to show or hide additional information, like FAQs or extra details.
 
-# 13) Heading Tags
+# 11) How should you use the heading elements `<h1>` through `<h6>`?
+
 Ans:
 
-There are a total of 6 heading tags, from <h1> to <h6>. <h1> has the largest size, followed by <h2>, which is 
-slightly smaller, and then <h3>, <h4>, <h5>, and finally <h6>, which has the smallest size. These tags are used 
-to define headings on a page, with the main heading usually placed in <h1>. Proper use of heading tags also has 
-an impact on SEO, as search engines give more importance to the content in <h1> for understanding the page’s main 
-topic.
- 
-# 14) Empty and Self-Closing Tags
+HTML has six heading levels, from `<h1>` to `<h6>`. Use them to represent the page hierarchy. For example, use `<h1>` for the main page heading, `<h2>` for sections, and `<h3>` for their subsections. Use CSS to style the heading size.
+
+# 12) What are void elements in HTML, and how are they written?
+
 Ans:
 
-In HTML5, empty tags and self-closing tags are the same and can simply be written without a closing slash.
+Void elements cannot contain child content and have no end tag in HTML. Examples include `<img>`, `<br>`, `<hr>`, `<meta>`, `<link>`, and `<input>`.
 
-<img src="image.jpg" alt="An image">
+<img src="image.jpg" alt="A description of the image">
 <br>
-<hr>
-<meta charset="UTF-8">
-<link> - Links to external resources, like stylesheets : <link rel="stylesheet" href="styles.css">
-<source> - Specifies media resources for <audio> or <video>.
---
-<video controls>
-    <source src="video.mp4" type="video/mp4">
-</video>
---
+<link rel="stylesheet" href="styles.css">
 
-In XML (and XHTML), tags must follow stricter rules, so empty tags need a self-closing format with a slash 
-at the end:
+HTML permits a trailing slash on a void element, such as `<br />`, but the slash has no effect. A regular element such as `<div>` still needs its closing tag. Writing `<div />` in HTML does not close it.
 
-<img src="image.jpg" alt="An image" />
-<br />
-<hr />
+# 13) What is the difference between an absolute URL and a relative URL?
 
-So, while they serve the same purpose, XML and XHTML require the closing slash to meet syntax rules,
-while HTML5 does not.
-
-# 15)Absolute and Relative URL.
 Ans:
 
---Absolute URL:
-A complete URL that includes the full path, starting with "http://" or "https://",
-Best use case for external links, ensuring that they work from any location or directory on the site.  
+An absolute URL includes a scheme and identifies the resource independently of the current page. For example, `https://example.com/images/logo.svg` includes the full address.
 
---Relative URL:
-A URL that is relative to the current page or directory. It doesn't start with "http://" or "https://";
-Ideal for internal links within the same website, making it easier to move files
-or folders without updating URLs. 
+A relative URL is resolved against the document's base URL. On `https://example.com/products/index.html`, `images/logo.svg` resolves to `https://example.com/products/images/logo.svg`, and `/images/logo.svg` resolves to `https://example.com/images/logo.svg`.
 
-# 16)Base Element .
-Ans:
+# 14) What types of lists does HTML support, and when should you use each one?
 
-The `<base>` element specifies the base URL for all relative URLs on a page, usually placed within the 
-`<head>`. When used, it sets a starting point for links and resources, so all relative URLs will build off this base.
-
-- Example:
-
-  <head>
-      <base href="https://www.example.com/folder/">
-  </head>
-
-  - If you add a link like `<a href="page2.html">Page 2</a>`,....it will be 
-  resolved to `https://www.example.com/folder/page2.html`.
-
-Note 🤚 :
-
-The <base> element works only with relative URLs. It sets the base URL to which relative paths will be appended. 
-For example:
-<base href="https://example.com/">
-<a href="page1.html">Page 1</a>
-
-=>The link will resolve to https://example.com/page1.html.  
-
-In Absolute URLs already include the full path (e.g., https://example.com/page1.html) and do not depend on the <base> tag. 
->>Therefore, the <base> element has no effect on absolute URLs.
-  
-# 17)Lists in HTML.
 Ans:
 
 1.Ordered List (`<ol>`)*
@@ -436,7 +251,8 @@ Ans:
        <dd>Cascading Style Sheets</dd>
    </dl>
 
-# 18) About Table
+# 15) How do you structure a table in HTML?
+
 Ans:
 
 >Crisp Notes on Table (How to create table)

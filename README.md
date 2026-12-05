@@ -3,13 +3,11 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Open Source](https://img.shields.io/badge/Open%20Source-%E2%9D%A4-green.svg)](https://github.com/YashMishra0101/Interview-Preparation)
 
-Welcome, This is an open-source repository designed to help developers prepare for MERN stack interviews. It covers interview questions, answers, and core concepts across Frontend and Basic Backend topics, structured and written to support genuine understanding, not just memorization.
+This open-source repository helps developers prepare for frontend and backend interviews with questions, answers, and concept notes organized by topic.
 
 ## 💡 Why This Repository?
 
-Preparing for your first technical interview can be challenging, especially when learning resources are scattered or difficult to follow. This repository brings together commonly asked interview questions and core concepts across the MERN stack, organized by topic and written in clear, straightforward language.
-
-It is designed for beginners and candidates applying for entry level roles. The goal is to provide a focused and well structured starting point, not to cover everything, but to cover what truly matters at this stage of a developer’s career.
+Technical interview resources can be scattered or difficult to follow. This guide gives beginners and candidates applying for entry-level roles a single place to review core concepts and practice explaining them.
 
 ## 📢 Important Notice
 
@@ -23,52 +21,35 @@ It is designed for beginners and candidates applying for entry level roles. The 
 
 ## 📚 What's Inside?
 
-This guide covers the most common and practical topics for **entry-level** and **junior** positions:
+| Area | Topics | Study material |
+|------|--------|----------------|
+| Frontend | HTML, CSS, JavaScript, ReactJS, and TypeScript | [HTML](./html/), [CSS](./css/), [JavaScript](./javascript/), [ReactJS](./react/), [TypeScript](./typescript/concepts.ts) |
+| Backend | Node.js, Express, and PostgreSQL | [Backend questions](./backend/questions-answers.js), [Express and PostgreSQL notes](./backend/express-postgresql.md), [Prisma 7 notes](./backend/prisma-7.md) |
 
-| Folder | Topic |
-|--------|-------|
-| `html/` | 🌐 **HTML** |
-| `css/` | 🎨 **CSS** |
-| `logical-building/` | 🧩 **Logical Building** *(Star patterns, even/odd/prime number problems)* |
-| `javascript/` | ⚙️ **JavaScript** |
-| `react/` | ⚛️ **React** |
-| `typescript/` | 🔷 **TypeScript** |
-| `backend/` | 🛠️ **Backend Basics** |
-| `dsa/` | 📊 **DSA** |
-
-## 📂 Project Structure
+## 📂 Study Files
 
 ```
 Interview-Preparation/
 ├── backend/
+│   ├── express-postgresql.md
+│   ├── prisma-7.md
 │   └── questions-answers.js
 ├── css/
 │   └── questions-answers.js
-├── dsa/
-│   ├── questions.js
-│   ├── answers.js
-│   └── basic-notes.js
 ├── html/
 │   └── questions-answers.js
 ├── javascript/
 │   ├── questions.js
 │   ├── answers.js
-│   └── concepts.js
-├── logical-building/
-│   ├── questions.js
-│   └── answers.js
+│   ├── concepts.js
+│   └── pnpm-vs-npm.md
 ├── react/
 │   └── questions-answers.js
-├── typescript/
-│   └── concepts.ts
-├── .gitignore
-├── IMPORTANT-NOTE.md
-├── LICENSE
-├── randomNotes.md
-└── readme.md
+└── typescript/
+    └── concepts.ts
 ```
 
-> **Note:** This repository uses the [Better Comments](https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments) VS Code extension for color-coded highlights. See `IMPORTANT-NOTE.md` for setup details.
+> **Note:** This repository uses the [Better Comments](https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments) VS Code extension for color-coded highlights. See the [VS Code setup guide](./vscode-setup.md) for details.
 
 
 ## 🤝 Contributing
@@ -90,8 +71,6 @@ This project is licensed under the [MIT License](./LICENSE). You are free to use
 **Yash Mishra**
 
 - [GitHub](https://github.com/YashMishra0101)
-- [Twitter / X](https://x.com/YashRKMishra1)
-- [LinkedIn](https://www.linkedin.com/in/yash-mishra-356280223/)
 
 ---
 *If you find this repository useful for your interview preparation, please consider giving it a star ⭐*

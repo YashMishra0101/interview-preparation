@@ -1,16 +1,9 @@
 /*
-# 👁️ Most Asked Questions in CSS for entry-level and fresher jobs 🧑‍💻
+# CSS Interview Questions and Answers
 
+--Total: 22 Questions
 
-# Note (Very important)🤚  
-
-> This is for interview preparation purposes, not for learning CSS from scratch. Make sure you First Learn CSS.  
-> This section covers the most commonly asked CSS interview Questions and Concepts for Entry-level and Fresher jobs.
-> For CSS, regular practice is essential—just reading and understanding concepts is not enough. So, ensure you Practice properly.  
-
---Total : 26 Questions
-
-# 1) How to add CSS in HTML?
+# 1) What are the three ways to apply CSS to an HTML document?
 
 There are three main ways to add CSS to HTML:
 
@@ -48,129 +41,42 @@ There are three main ways to add CSS to HTML:
 
 --Using External CSS is the preferred choice for most cases due to better maintainability and reusability.
 
-# 2) What is specificity in CSS, and which CSS rule has higher precedence ?
+# 2) How does the CSS cascade resolve conflicting declarations, and where does specificity come in?
 
----CSS specificity Youtube Video Link (Lang : English) (cltr + click 👆): https://youtu.be/CHyPGSpIhSs?si=aoeiBrvZxUkGzs-2  [🤚 Watch this video first ]
+The cascade decides which declaration supplies a property value when multiple declarations apply to the same element. It considers factors such as the declaration's origin, importance, and cascade layer before comparing selector specificity.
 
-CSS specificity determines which CSS rule is applied when multiple rules target the same element.
-It’s basically a priority system that decides which style wins in case of a conflict.
+For example, an author stylesheet's `!important` declaration can beat a normal inline declaration. `!important` changes cascade priority, while specificity measures the selector itself.
 
-Specificity in CSS means how the browser decides which CSS rule to apply when more than one rule targets the same element.Think of it like a priority system — whichever rule has higher specificity, that one wins.
+Within the same cascade priority, specificity compares selector counts in this order:
 
-The order of precedence is: !important` > Inline styles > ID selectors > Class/attribute/pseudo-class selectors > Element selectors
+1. ID selectors.
+2. Class selectors, attribute selectors, and pseudo-classes.
+3. Type selectors and pseudo-elements.
 
-# 3) Cascade Algorithm in CSS ?
+The universal selector and combinators add no specificity. If otherwise equal declarations have the same specificity, the later one wins. For example, `#header` is more specific than `.header`, while two rules with the same selector and priority are resolved by source order.
 
-The cascade algorithm in CSS is the process the browser uses to decide which CSS rule should be applied when multiple rules target the same HTML element.
+# 3) What is the CSS box model, and how does `box-sizing` affect an element's dimensions?
 
---Rules:
+The CSS box model describes four areas, from the inside out:
 
-1.Order and Position: 
-   - If the same selector is used multiple times with different styles, the one written last will be applied. 
-   - Example:
-     p { color: blue; }
-     p { color: red; }  This rule is applied because it's last.
- 
+1. Content holds the text or other content.
+2. Padding is the space between the content and the border.
+3. Border surrounds the padding and content.
+4. Margin is the space outside the border.
 
-2. Priority of Selectors:
-   CSS follows a specific priority order to resolve conflicts:
-   - `!important`: Always takes the highest priority, regardless of where it is used.
-   - Inline styles: Written directly in the HTML using `style=""`.
-   - ID selectors: `#id`.
-   - Class selectors, attributes, and pseudo-classes: `.class`, `[attr=value]`, `:hover`.
-   - Element and pseudo-element selectors: `p`, `::before`.
-   - Universal selector: `*` (lowest priority).
+With `box-sizing: content-box`, the declared width and height size the content box. Padding and border increase the outer dimensions. With `box-sizing: border-box`, the declared width and height include padding and border. Margin is outside the declared dimensions in both cases.
 
-   Priority pattern:
-   
---🤚Specificit👇
+For example, a box with `width: 200px`, `padding: 10px`, and `border: 2px solid` has a 224px border box with `content-box` and a 200px border box with `border-box`.
 
-=> !important > ID Selector > Class/Attribute/Pseudo-class Selector > Element/Pseudo-element Selector > Universal Selector
-=> Inline css > Internal css > External CSS
-  
-3. Predefined Browser Styles:
-   - Browsers have their own default styles (called user agent stylesheets), but these have 
-   lower priority than developer-defined styles.
+# 4) How do `static`, `relative`, `absolute`, `fixed`, and `sticky` positioning differ?
 
-4.Specificity numbers
-The specificity numbers are calculated based on the types of selectors in CSS.
+- `static` places the element in normal flow. Inset properties such as `top` have no effect.
+- `relative` keeps the element's original space in the flow and lets you offset it from that position.
+- `absolute` removes the element from normal flow and positions it relative to its containing block. A common way to set that reference is to give an ancestor `position: relative`.
+- `fixed` removes the element from normal flow and usually positions it relative to the viewport. An ancestor with a transform can establish its containing block instead.
+- `sticky` keeps the element in normal flow, then offsets it when scrolling reaches a specified inset, such as `top: 0`, within the bounds of its containing block.
 
-- Inline styles: 1000 ------->(e.g., `style="color: red;"`)  
-- IDs: 100 -------> (e.g., `#header`)  
-- Classes, attributes, pseudo-classes: 10 -------> (e.g., `.btn`, `[type="text"]`, `:hover`)  
-- Elements and pseudo-elements: 1 -------> (e.g., `div`, `p`, `::before`)  
-- Universal selector (`*`): 0 -------> (no specificity).
-
-# 4)Box Model
-
----CSS Box Youtube Video Link (Lang : Eng) (cltr + click 👆) : https://youtu.be/nSst4-WbEZk?si=lTfz75tuk8UIdJIt  [🤚 Watch this video first ]
-
-The cascade algorithm in CSS is the process the browser uses to decide which CSS rule should be applied when multiple rules target the same HTML element.
-
-1)Content
-2)Padding
-3)Border
-4)Margin
-
-                 Margin
-  +-------------------------------------+  --->Border
-  |                                     |
-  |                                     |
-  |                                     |
-  |             Padding                 |
-  |      +---------------------+        |
-  |      |      Content        |        |
-  |      +---------------------+        |
-  |                                     |
-  |                                     | 
-  |                                     |
-  +-------------------------------------+
-
-# 5)Position Property In CSS ?
-
----Position Property Youtube Video Link (Lang : Eng) (cltr + click 👆) : https://youtu.be/MxEtxo_AaZ4?si=-RflCAOCy4FFIOp_  [🤚 Watch this video first ]
-
-  position: static (Default);
-  position: relative;
-  position: absolute;
-  position: fixed;
-  position: sticky;
-  
-There are Four Main Position Properties:
-
-1. `static` (Default):  
-   - This is the default position for elements.  
-
-2. `relative`:  
-   - You can move it using properties like top, right, bottom, or left.
-
-3. `absolute`:  
-   - The element moves based on its nearest parent with a position set (like `relative`)**.  
-   - If there’s no such parent, it moves based on the whole page (`body`). 
-   - absolute relies on a relative parent; otherwise, it uses the body.
- 
-5. `sticky`:  
-   - The element sticks in place while you scroll within it's nearest parent container.  
-   - You have to give something like "top:0px" for it to work; if you just write position:sticky, it will not work.
-   - It's stops sticking once it reaches the parent's boundary.
-   
-4. `fixed`:  
-   - The element stays in a fixed spot on the screen, no matter how much you scroll.  
-   - If top, bottom, left, or right are used, the element is positioned relative to the 
-   direct viewport (browser window/body), not to the nearest parent. No relative-like thing is 
-   working here, unlike with absolute. 
-   
-   --Key Differences Between Fixed and Sticky :
-
-| Property         | `fixed`                           | `sticky`                            |
-|------------------|-----------------------------------|-------------------------------------|
-| Reference        | Viewport                          | Parent container boundaries         |
-| Scroll Behavior  | Always stays fixed                | Becomes fixed within a boundary     |
-| Common Use       | Navigation bars, floating buttons | Table headers, sticky sections      |
-
-
-
-# 6)About flex box.
+# 5) How does Flexbox lay out its items, and what are the main and cross axes?
 
 ---Flex Box Youtube Video Link (Lang : English)(cltr + click 👆) : https://youtu.be/phWxA89Dy94?si=Q79vSketdYYc4TKy  [🤚 Watch this video first  ]
 
@@ -179,22 +85,14 @@ There are Four Main Position Properties:
 In simple language, flexbox helps you design layouts and arrange items within a container according to our
 needs, and it also helps us create responsive designs.
 
-> justify-content: justify-content helps aligns flex items along the x axis (Horizontally/row by default) or y axis vertical if `flex-direction` is column.
-> align-items: align-items helps align flex items along the y-axis (vertical/column by default) or x-axis horizontal if flex-direction is set to row.
+> justify-content: Aligns flex items along the main axis, which is set by flex-direction.
+> align-items: Aligns flex items along the cross axis, which is perpendicular to the main axis.
 > space-between: The space is only between the items no space on the edges (left and right).
 > space-around: Equal space around items, but on edges (left and right) spaces are smaller.  
 > space-evenly: Equal space everywhere —between items and at the edges.  
 > baseline: When you use align-items: baseline, it aligns the text of all items so that their baseline (the line where text sits) is aligned horizontally.
 > align-self: The align-self property specifies the alignment for the selected item inside the flexible container.
-> align-content in CSS is used to control the spacing between multiple rows of items in a flex container. It works only when the container has multiple rows (using flex-wrap: wrap).
-  --Works only: When the flex container has multiple lines (enabled by flex-wrap: wrap or wrap-reverse),Does not affect ,Single-line flex containers.
-
->Note 🤚: 
-
-If flex-wrap is not set to wrap (or is set to its default value, nowrap), the align-content property will not work, 
-even if the container has more than one line of content.
-This is because align-content only applies when the flex container allows items to wrap into multiple rows or 
-columns.
+> align-content: Distributes flex lines along the cross axis when wrapping is enabled and there is extra space.
 
 1. `flex-direction:`  
    - `row`, `row-reverse`, `column`, `column-reverse`.
@@ -224,8 +122,8 @@ columns.
 9. `flex-shrink (for child):`  
    - Specifies how much an item should shrink when space is limited. Default is `1`. 
 
-10. flex-basic ( for child );
-   - we can set the width of flex item width 
+10. flex-basis (for a flex item)
+   - Sets the item's initial main-axis size before free space is distributed.
 
 11.flex-wrap
   -wrap , wrap-reverse   
@@ -233,15 +131,13 @@ columns.
  >Note (V.V IMP)
 
  =>
-- If you use `width`: It will set a fixed width for the item, and `flex-grow` or `flex-shrink`
-won’t affect it. The item will stay at that width.
+- In a row layout, width can supply the initial main size when flex-basis is auto. The item can still grow or shrink.
 
 - If you use `flex-basis`: It will set the initial size for the item, and `flex-grow` and 
 `flex-shrink` will work based on that starting size. The item can grow or shrink depending on
  available space in the container.
 
-
-# 7) About Grid
+# 6) How does CSS Grid lay out rows and columns, and when would you use it instead of Flexbox?
 
 ---Grid YouTube Video Link (Lang : English) (Ctrl + click 👆) : https://youtu.be/EiNiSFIPIQE?si=64u3vOQwbkieHFux  [🤚 Watch this video first]
 
@@ -306,116 +202,46 @@ won’t affect it. The item will stay at that width.
 
 - Flexbox is for 1-dimensional layouts (either row or column).  
 - Grid is for 2-dimensional layouts (rows and columns).  
-- Flexbox is item-based, while Grid is container-based.  
 - Parent Properties like `justify-content` and `align-content` handle the entire grid.  
 - Child Properties like `justify-self` and `align-self` handle individual items.
 
+# 7) Which `background-color` is applied to Box Two, and why?
 
-# 8) What is the color of Box Two? (Look carefully at the code 👁️)
+HTML
 
---HTML Code
+<div class="boxTwo" id="boxTwo"></div>
 
-<body>
-  <div class="wrapper">
-    <div class="boxOne">
-      <div class="boxTwo" id="boxTwO"></div>
-    </div>
-  </div>
-</body>
+CSS
 
---CSS Code
-
-.boxOne{
-  width: 300px;
-  height: 300px;
-  background-color: green;
-  border: 2px solid yellowgreen;
-  position: relative;
-
-}
-
-#boxTwo{
+#boxTwo {
   background-color: red;
 }
 
-.boxTwo{
-  width: 130px;
-  height: 130px;
-  border: 2px solid skyblue;
+.boxTwo {
   background-color: skyblue;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%); 
 }
 
-#boxTwo{
+#boxTwo {
   background-color: white;
 }
 
---------Code End
+Answer: White. Both ID selectors outrank the class selector. The two ID rules have equal specificity, so the later rule wins.
 
-# 9) What is the color of Box Two (It's a diff question) ? (Look carefully at the code 👁️)
-
---HTML Code
-
-<body>
-  <div class="wrapper">
-    <div class="boxOne">
-      <div class="boxTwo" id="boxTwo"></div>
-    </div>
-  </div>
-</body>
-
---CSS Code
-
-.boxOne{
-  width: 300px;
-  height: 300px;
-  background-color: green;
-  border: 2px solid yellowgreen;
-  position: relative;
-
-}
-
-#boxTwo{
-  background-color: red;
-}
-
-.boxTwo{
-  width: 130px;
-  height: 130px;
-  border: 2px solid skyblue;
-  background-color: skyblue;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%); 
-}
-
-#boxTwo{
-  background-color: white;
-}
-
---------Code End
-
-# 10) Shorthand Property 
+# 8) How do one, two, three, and four values work in the `margin` and `padding` shorthands?
 
 Margin/Padding : 1rem 1rem 1rem 1rem ( Top , Right , Bottom , Left )
 Margin/Padding : 1rem 1rem 1rem      ( Top , Left & Right , Bottom )
 Margin/Padding : 1rem 1rem           ( Top & Bottom , Left & Right )
 Margin/Padding : 1rem                ( Apply on All Direction      )
 
-
-# 11) What is CSS preprocessor ?
+# 9) What is a CSS preprocessor, and why would you use one?
 
 In simple language, we can say that CSS preprocessors help us write CSS in a better and more flexible way. 
-CSS preprocessors add features that aren't available in regular CSS. After writing the preprocessor code, it gets compiled
-(converted) into standard CSS.
+CSS preprocessors offer features such as mixins and functions. A build step compiles the preprocessor syntax into standard CSS.
 
 Top CSS Preprocessor :
 
-1.SCSS/SASS (SASS for CSS and SCSS for CSS3)
+1. Sass (SCSS and the indented syntax)
 2.LESS
 3.Stylus
 
@@ -428,20 +254,7 @@ Features of CSS Preprocessor :
 - Mixins : A mixin is a reusable block of CSS code 
 - Functions : Functions allow you to perform operations, transformations, or calculations on CSS values and return the result.
 
-
-# 12)What is border size border box ?
-
-When you use `box-sizing: border-box` in CSS, adding padding or borders won’t change the actual height and  width of an element. The total size remains as you set it (e.g., 500px height and 500px width).  
-
-Without `box-sizing: border-box` padding and borders will increase the total height and width, making the element larger than what you initially set.  
-
-By default, `box-sizing` is set to `content-box`.
-
---box-sizing:border-box; --We have to use this
---box-sizing:content-box;(By default)
-
-
-# 13)About Margin collapsing ?
+# 10) What is margin collapse in CSS, and when does it happen?
 
 In simple words, margin collapsing is a behavior in CSS where the vertical margins of two elements "combine" or 
 "merge" into one margin instead of adding up. This happens with block-level elements (like div, p, etc.) and 
@@ -484,7 +297,7 @@ It simplifies layout rendering by not stacking up margins.
 -- Key Points to Remember:
 
 1. Margin collapsing only happens for vertical margins (top and bottom) and for block level element.  
-2. The larger margin wins, and the smaller one disappears.  
+2. When all collapsing margins are positive, the largest one determines the resulting margin.
 3. Horizontal margins never collapse.
 
 
@@ -517,24 +330,27 @@ What happens ?
    - Padding creates a "buffer" that prevents margins from collapsing.  
    ```css
    .parent {
-       padding-top: 10px; Prevents collapsing 
+       padding-top: 10px;
       }
+   ```
 
    
    2. Add Borders  
       - Even a transparent border will stop the collapse.  
       ```css
       .parent {
-          border: 1px solid transparent; Stops margin collapsing 
+          border: 1px solid transparent;
       }
+   ```
 
    
    3. Use Overflow Property  
       - Set `overflow` to `hidden`, `auto`, or `scroll` on the parent element to contain the child margins.  
       ```css
       .parent {
-          overflow: hidden; Stops margin collapse 
+          overflow: hidden;
       }
+   ```
 
    
    4. Use Display Properties  
@@ -542,15 +358,15 @@ What happens ?
       - These properties naturally prevent margin collapsing.  
       ```css
       .parent {
-          display: flex;  Flexbox stops collapsing 
+          display: flex;
       }
+   ```
   
    Summary:  
    The most common and practical methods are padding and overflow: hidden. These are widely used in the 
    industry to handle collapsing margins effectively. Keep it clean and efficient.
 
-
-# 14)What is Pseudo Elements ?
+# 11) What are CSS pseudo-elements, and how do you use them?
 
 With the help of pseudo-elements, we can use CSS to style specific parts of an element or add extra 
 content without modifying the HTML or using JavaScript.
@@ -569,7 +385,7 @@ Some Examples of Pseudo-elements
 4. `::after`: Adds content after an element's content.
 5. `::marker`: Used to style the markers of list items in ordered (`<ol>`) or unordered (`<ul>`) lists, such as bullets or numbers.
 
-# 15)Tell me what is colors codes and how to use them (How to give colors in css)?
+# 12) How can you specify colors in CSS?
 
 >1. Named Colors :
 
@@ -596,7 +412,7 @@ of each color channel (R, G, B), you can form millions of colors, making RGB per
 
 -- Syntax:
 
-rgba(red, green, blue)
+rgb(red, green, blue)
 
 --Examples :
 
@@ -673,21 +489,7 @@ HSLA adds an alpha channel for transparency, just like `rgba()`.
 color: hsla(30, 100%, 50%, 0.5);  50% transparent orange 
 
 
->7. CSS Custom Properties (Variables)
-
-Colors can be defined as variables for reuse.  
-
--- Example:  
-
-:root {
-  --main-color: #FF5733;
-}
-p {
-  color: var(--main-color);
-}
-
-
-# 16) What is CSS combinator ?
+# 13) What are CSS combinators, and what relationships do they match?
 
 With the help of CSS combinators, we can style elements in a more precise and efficient way.
 
@@ -696,7 +498,7 @@ There are four main types:
 
 -- Note 🤚 : 
 
-- Space ( ) and > → Child combinators (parent-child relationships).
+- A space matches any descendant. The > combinator matches a direct child.
 - ~ and + → Sibling combinators (relationships between elements on the same level).
 
 ---1. Descendant Combinator (Space)
@@ -758,7 +560,7 @@ div > p {
   color: green;
 }
 ```  
-- Result: Only the first `<p>` inside the `<div>` will have green text.  
+- Result: Both direct-child paragraphs will have green text. The nested paragraph will not.
 
 
 -- 3. General Sibling Combinator (`~`)
@@ -817,21 +619,7 @@ h1 + p {
 - `~` (General Sibling): Styles all siblings after a specific element.  
 - `+` (Adjacent Sibling): Styles only the first sibling immediately following an element.  
 
-
-# 17)Box shadow
-
---Syntax :
-
-box-shadow: offset-x offset-y blur-radius spread-radius color;
-
-Examples :
-
-Simple : box-shadow: 10px 10px 5px gray;
-Spread Effect : box-shadow: 10px 10px 5px 2px rgba(0, 0, 0, 0.5);
-Inset Shadow (Adds a shadow inside the element. Use the inset keyword.) : box-shadow: inset 5px 5px 10px black;
-
-
-# 18) What is css variable and how to use them ?
+# 14) What are CSS custom properties, and how do you define and use them?
 
  CSS variables (also called custom properties) are a way to store reusable values in CSS, making your code more efficient and 
  easier to maintain. They are particularly useful when you want to define values like colors, fonts, or spacing that you might
@@ -849,7 +637,7 @@ Defining a variable: Use the --variable-name syntax inside a :root or a selector
     --font-size: 16px;
 }
 
-:root is a pseudo-class that represents the document's root element. Variables defined here are global.
+:root is a pseudo-class that represents the document's root element. Custom properties declared here inherit through the document by default and can be overridden locally.
 
 --useCases 
 
@@ -864,44 +652,11 @@ Reusability: Change a value in one place, and it updates everywhere.
 Maintainability: Your CSS is easier to read and modify.
 Theming: Easily implement themes by switching variable values.
 
-# 19) Tell me which is the better approach in development, and why?
-*{
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+# 15) Why can you set the width and height of an inline `<img>` element?
 
-*, *::before, *::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+An `<img>` is a replaced element. Its image resource supplies the content and can provide intrinsic dimensions and an aspect ratio. CSS width and height apply to inline replaced elements such as `<img>`. They do not apply to non-replaced inline elements such as a plain `<span>` with its default display.
 
-Ans : second approach because:  
-
-1. * (Universal Selector):
-🔹 This applies styles to all elements on the page.
-🔹 It removes default margins & paddings and ensures box-sizing: border-box applies globally.
-🔹 However, it does not affect ::before and ::after pseudo-elements.
-
-2.::before and ::after :
-🔹 This applies styles to all elements AND their pseudo-elements (::before and ::after).
-🔹 It ensures everything, including pseudo-elements, follows the same box-sizing model.
-🔹 More consistent layout handling, especially for UI elements that use ::before and ::after (buttons, tooltips, animations, etc.).
-
-1. It applies styles to both elements and pseudo-elements (`::before`, `::after`), ensuring consistency across all parts of your design.  
-2. Pseudo-elements sometimes have default styles in browsers that can cause unexpected layout issues. The second approach resets those styles too.  
-3. It’s the standard practice used by industry experts and frameworks, making your code more professional and future-proof. 
-
-In short: The second approach avoids hidden bugs caused by pseudo-elements and ensures your layout is consistent everywhere.
-
-# 20) Image (img) is an inline element, so why can we set height and width on the <img> tag (We can set height & width on inline elements)?
-
-The `<img>` tag is an inline element, but since it contains external content (the image), 
-the browser allows us to set its `height` and `width`. This is because the `<img>` tag is specifically 
-designed to handle images, making it a special inline element that supports dimensions for proper display.
-
-# 21) Float and Clear 
+# 16) How do the `float` and `clear` properties work?
 
 --Before flexbox and grid, we used to use Float and Clear.
 
@@ -917,58 +672,20 @@ In simple language:
 When you use float on an element (like an image), other elements (like text) can move around it and The clear 
 property tells the browser:"Stop wrapping content around the floated element and start below it."
 
+# 17) How do `px`, `em`, `rem`, `%`, `vw`, `vh`, and `ch` differ in CSS?
 
-# 22) About CSS Units
+- `px` is a CSS pixel, an absolute CSS length unit.
+- `em` is relative to the element's font size. When used in `font-size`, it is relative to the parent's computed font size.
+- `rem` is relative to the root element's font size.
+- `%` is relative to a reference determined by the property. For example, a percentage width usually refers to the containing block's width.
+- `vw` and `vh` measure 1% of the viewport's width and height, respectively.
+- `ch` is based on the advance width of the `0` glyph in the current font.
 
----CSS units Video Link (Lang : English) : https://youtu.be/fzZTvLmmTzM?si=ez-WddNN-JNDefco  [🤚 Watch this video first  ]
+# 18) What is the computed font size of the `<li>` element in the example below?
 
+Assume the root font size is 16px and the structure is `body > .container > ul > li`.
 
->>>There are a total of 30+ CSS units, but we use 99% of the time: em, rem, %, vw, vh, ch, and px.
-
---1. px (Pixels)
-- Key point: Doesn’t scale with screen size or parent elements,not recommended at all.
-- px (pixels) is considered an absolute unit in CSS because it represents a fixed value,it does not change based on parent elements or the root font size.
-- 1 px = one dot on the screen.  
-
---2. em  
-- Relative to the "font size" of its nearest parent element.   
-- Usage: For scalable designs, padding, margins, etc.  
-
---3. rem (Root em) 
-- Relative to the root font size (html root element). Most modern browsers typically 
-  have a default root font size of 16px.
-- Usage: most commonly used For scalable designs and sizing.
-
---4. vw (Viewport Width)
-- It's relative to directly to main screen (Viewport Width). 
-- `1vw` = 1% of the screen’s width.  
-- Usage: For responsive designs like full-width banners or layouts.  
-
---5. vh (Viewport Height) 
-- It's relative to directly to main screen (Viewport Height).    
-- `1vh` = 1% of the screen’s height.  
-- Usage: For elements like fullscreen sections.  
-
---6. % (Percentage)  
-- Relative to the size of the nearest parent element.    
-
---7. ch (Character Width) 
-- Based on the width of the character `0` in the current font.  
-- `10ch` = width of 10 `0` characters.  
-- 45ch to 75ch: Ideal for readable paragraphs.
-- Usage: Best for setting widths for text-heavy elements like inputs or text blocks. 
-- 🤚 Even if you don’t understand everything, no worries! Just remember to use ch for setting 
-paragraph widths, and keep the value between 45-75 for optimal readability — that's it.
-
-Example : 
-p {
-  width: 60ch;  ---->> Creates a text container that fits approximately 60 characters in a line 
-  margin: 0 auto; -----> Centers the paragraph 
-}
-
-# 23)Calculated font size for the `<li>` element ? Assume the root font size (default for HTML) is `16px`. 
-
-body { 
+body {
   font-size: 1.5em;
 }
 .container {
@@ -981,85 +698,30 @@ li {
   font-size: 2em;
 }
 
+Answer: 96px. Each `em` on `font-size` uses its parent's computed font size. The sizes are 24px for `body`, 48px for `.container`, 48px for `ul`, and 96px for `li`.
 
-# 24)About media query 
+# 19) What is a media query, and how can you use one for a responsive layout?
 
->Watch a video directly on YouTube about media queries. At least watch a minimum of two videos.
+A media query applies a set of styles only when its condition matches. For example, a mobile-first layout can start with one grid column and add a second column when the viewport is wide enough.
 
-English : https://youtu.be/K24lUqcT0Ms?si=eL4f53v2J8LFVknv
-Hindi : https://youtu.be/eHye3PxH4jU?si=qkRLpAbZ69x8NfEe
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+}
 
->>Tips for Using Media Queries
+@media (min-width: 48rem) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 
- 1. Start Mobile-First: Define base styles for smaller screens, then override for larger screens.
- 2. Use Relative Units: Use `em` or `rem` for breakpoints to maintain scalability.
- 3. Avoid Too Many Breakpoints: Stick to essential breakpoints for maintainability.
- 4. Test Responsiveness: Always test your website on multiple devices and orientations.
+Choose breakpoints where the content needs a different layout.
 
-
->> Media Query Breakpoints Template
-
----Custom CSS Breakpoints
-
-Extra Small Devices (Mobile) 
-
-@media (max-width: 480px) {
-    Your styles 
- }
- 
-
-Small Devices (Tablets) 
-
- @media (min-width: 481px) and (max-width: 768px) {
-    Your styles 
- }
- 
-
-Medium Devices (Laptops) 
-
- @media (min-width: 769px) and (max-width: 1024px) {
-    Your styles 
- }
- 
-Large Devices (Desktops) 
-
- @media (min-width: 1025px) and (max-width: 1200px) {
-    Your styles 
- }
- 
-Extra Large Devices (Widescreens) 
-
- @media (min-width: 1201px) {
-    Your styles 
- }
- 
- 
---- Tailwind CSS Breakpoints
-
- In Tailwind CSS, you don't write `@media` queries manually. Instead, use these classes:
- 
- | Breakpoint        | Prefix            | Pixels               |
- |-------------------|-------------------|--------------------- |
- | Extra Small (xs)  | `N/A`             | Default/mobile-first |
- | Small (sm)        | `sm:`             | `640px`              |
- | Medium (md)       | `md:`             | `768px`              |
- | Large (lg)        | `lg:`             | `1024px`             |
- | Extra Large (xl)  | `xl:`             | `1280px`             |
- | 2XL               | `2xl:`            | `1536px`             |
- 
- Example:
-
- <div class="text-base sm:text-lg md:text-xl lg:text-2xl xl:text-3xl">
-   Responsive text!
- </div>
- 
-
-#25)About Animation and Transition.
+# 20) What is the difference between a CSS transition and a CSS animation?
 
 --Transition
 
-Transition is like a smooth change from one state to another. It works when something happens 
-(like hover, click, or focus), A transition needs an action (like hover or click) to trigger the change.
+A transition interpolates between old and new values when a CSS property changes, for example on hover or when a class changes.
 
 --Rules/Syntax 
 
@@ -1083,8 +745,7 @@ Transition is like a smooth change from one state to another. It works when some
 
 --About "all"
 
-In simple language, when we use "all," all the properties will be applied, and we don't need to specify 
-the name of a particular property.  
+Use `all` to transition every animatable property whose value changes. Naming the properties gives you more control over what transitions.
 
 ---Example 1:
 
@@ -1094,8 +755,7 @@ div {
   transition-duration: 2s;
   transition-timing-function: linear;
 
-  transition: property duration delay timing-function; //Shorthand property
-  transition :width 1s 2s linear
+  transition: width 2s linear 1s;
 }
 
 --Example 2 :
@@ -1112,7 +772,7 @@ div {
    border: none;
    border-radius: 5px;
    cursor: pointer;
-   transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; // Shorthand for each property 
+   transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
  }
  
  .button:hover {
@@ -1146,8 +806,7 @@ div {
 
 --Animation 
 
-Animation" is about creating movement or changes that happen automatically (without any trigger). 
-It keeps running for a specified time or loops continuously.
+An animation uses keyframes to define multiple states. It starts when applied to the element and can run once, repeat a set number of times, or loop continuously.
 
 >Animation Syntax : animation: animationName duration timing-function delay(optional) iteration-count;
 
@@ -1201,12 +860,12 @@ its corners during the process.
 
      @keyframes growAnimation {
       from {
-        transform: scale(0);  Start from small size 
-        border-radius: 0;  Start with no border-radius 
+        transform: scale(0);
+        border-radius: 0;
       }
       to {
         transform: scale(1); Grow to normal size 
-        border-radius: 5rem;  Add rounded corners 
+        border-radius: 5rem;
       }
     }
   </style>
@@ -1274,7 +933,7 @@ its corners during the process.
 - Percentage-based: Allows more detailed control of the animation's progress by specifying intermediate points like `50%`, `75%`, etc.
  
 
-# 26) The most awaited question: How to center a div 😂 😂 ? 
+# 21) How can you center a `<div>` horizontally and vertically?
 
 1. Using Flexbox (Recommended for modern browsers)
 <div style="display: flex; justify-content: center; align-items: center; height: 100vh;">
@@ -1286,21 +945,18 @@ its corners during the process.
     <div>Centered Content</div>
 </div>
 
-3. Using Margin Auto (for horizontal centering)
-<div style="width: 200px; margin: 0 auto;">
-    Centered Content
-</div>
-
-4. Using Absolute Positioning
+3. Using Absolute Positioning
 <div style="position: relative; height: 100vh;">
-    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);"> --- 🤚🖖 We are applying on the child, not the parent. So if we need to center the box relative to the parent, we have to use transform: translate(-50%, -50%); without that it will not center relative to the parent. (Please do it practically 🧑‍💻)
+    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);">
         Centered Content
     </div>
 </div>
 
+The percentage offsets move the child's starting corner to the parent's center. `translate(-50%, -50%)` shifts the child back by half its own width and height.
+
 >>In a real-world scenario, Flexbox or Grid is generally preferred because of their simplicity and flexibility.
 
-#27) What is Inheritance in css ?
+# 22) What is CSS inheritance, and which properties inherit by default?
 
 Inheritance in CSS means that some CSS properties applied to a parent element are automatically passed (inherited) to its child elements.
 
