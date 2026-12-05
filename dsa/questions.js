@@ -1,7 +1,8 @@
 /*
 # DSA Interview Questions
 
-> Try each problem before checking the matching entry in answers.js.
+> This section covers basic data structures and algorithms (DSA) as a supplement to the main interview prep material.
+> Topics include arrays, strings, frequency counting, sorting, merging sorted arrays, binary search, two pointers, recursion, Fibonacci, and memoization.
 
 --Total: 18 Questions
 
