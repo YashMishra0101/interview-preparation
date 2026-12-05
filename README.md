@@ -64,7 +64,7 @@ Found a mistake, want to add a new question or topic, or suggest an improvement?
 
 ## 📄 License
 
-This project is licensed under the [MIT License](./LICENSE). You are free to use, modify, and distribute this project for personal or educational purposes. If you share or build upon this work, please give appropriate credit by mentioning the original repository and author.
+This project is licensed under the [MIT License](./LICENSE). You are free to use, modify, and distribute this project. If you share or build upon this work, please give appropriate credit by mentioning the original repository and author.
 
 ## 👤 Author
 
