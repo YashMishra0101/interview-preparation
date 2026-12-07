@@ -23,7 +23,7 @@ Technical interview resources can be scattered or difficult to follow. This guid
 
 | Area | Topics | Study material |
 |------|--------|----------------|
-| Frontend | HTML, CSS, JavaScript, ReactJS, and TypeScript | [HTML](./html/), [CSS](./css/), [JavaScript](./javascript/), [ReactJS](./react/), [TypeScript](./typescript/concepts.ts) |
+| Frontend | HTML, CSS, JavaScript, ReactJS, and TypeScript | [HTML](./html/), [CSS](./css/), [JavaScript](./javascript/), [ReactJS](./react/), [TypeScript concepts](./typescript/concepts.ts), [TypeScript questions](./typescript/questions-answers.ts) |
 | Backend | Node.js, Express, and PostgreSQL | [Backend questions](./backend/questions-answers.js), [Express and PostgreSQL notes](./backend/express-postgresql.md), [Prisma 7 notes](./backend/prisma-7.md) |
 
 ## 📂 Study Files
@@ -36,6 +36,10 @@ Interview-Preparation/
 │   └── questions-answers.js
 ├── css/
 │   └── questions-answers.js
+├── dsa/
+│   ├── questions.js
+│   ├── answers.js
+│   └── basic-notes.js
 ├── html/
 │   └── questions-answers.js
 ├── javascript/
@@ -43,10 +47,14 @@ Interview-Preparation/
 │   ├── answers.js
 │   ├── concepts.js
 │   └── pnpm-vs-npm.md
+├── random-notes/
+│   └── notes.md
 ├── react/
 │   └── questions-answers.js
-└── typescript/
-    └── concepts.ts
+├── typescript/
+│   ├── concepts.ts
+│   └── questions-answers.ts
+└── vscode-setup.md
 ```
 
 > **Note:** This repository uses the [Better Comments](https://marketplace.visualstudio.com/items?itemName=aaron-bond.better-comments) VS Code extension for color-coded highlights. See the [VS Code setup guide](./vscode-setup.md) for details.

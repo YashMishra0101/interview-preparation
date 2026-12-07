@@ -3,7 +3,7 @@
 
 # This section is designed to help you revise JavaScript, starting with the basics. Although it covers fundamental concepts, it assumes you already have some knowledge of JavaScript and is not intended for complete beginners.
 
----------------------------------------------------------------------------------------------------
+--------------------------------------------------------------------------------------------------
 
 #0)Basic Info
 
@@ -55,8 +55,7 @@ let b = 30;
     b = 32;
 console.log("In let:", b);
  
-let b = 40; (not valid)
-console.log("In let:", b);
+// let b = 40; // Invalid redeclaration in the same scope
 
 >>>In const we cannot redeclared or reassign the variable and const is also a block scoped.
 
@@ -179,15 +178,13 @@ console.log(abc("Yashu"))
 
 #4)About Call Back :-
 
-When "A function" is passed as an argument into "Another function", then it is called a callback function.
-(It executed either immediately, after the main function completes its task, or at a later time, depending on how the callback is used.
+A callback is a function passed to another function so it can be called as part of that operation.
 
 
 ---Extra Info For Knowledge Purpose
 
 1. Types of Callbacks:
-   - Synchronous Callbacks: Executed right after the main function completes its task (typically 
-   in simple operations like calculations).
+   - Synchronous callbacks run during the call to the function that receives them.
    - Asynchronous Callbacks: Executed after a delay or once a specific task (like an API request or 
    file read) is finished.
 
@@ -299,7 +296,7 @@ Promises are a better alternative to callbacks for handling code. If our code is
 --A promise can have three states:
 
 .Pending: The work is still happening.
-.Resolved (Fulfilled): The work is done successfully.
+.Fulfilled: The promise completed successfully with a value.
 .Rejected: The work failed, and there’s an error.
 
 --We also have catch and finally  
@@ -314,7 +311,7 @@ Promises are a better alternative to callbacks for handling code. If our code is
 
 - `.catch()` is used to handle rejected Promises or errors that occur during asynchronous operations.
 
-- The `finally` block in JavaScript runs regardless of the outcome of a Promise. Whether the Promise is fulfilled (resolved) or rejected, the code inside `finally` always executes.
+- A promise's .finally() handler runs after that promise fulfills or rejects.
 
 --Why are Promises Used?
 
@@ -337,7 +334,10 @@ Promises are used to handle asynchronous operations. You can use .then() to run 
 
 fetch("https://jsonplaceholder.typicode.com/users/1")
   .then((info) => {
-   return info.json();
+    if (!info.ok) {
+      throw new Error("HTTP " + info.status);
+    }
+    return info.json();
   })
   .then((data) => {
     console.log(data);
@@ -354,23 +354,20 @@ fetch("https://jsonplaceholder.typicode.com/users/1")
 
 #7)Async Await
 
-Async/await is a better option compared to simple Promises and callbacks. It works with Promises and provides additional functionality. With the help of async, a Promise is created automatically. 
+An async function always returns a promise. A return value resolves that promise, and an uncaught error rejects it.
 
-The resolved and rejected states are handled using try and catch blocks. When the code is resolved, it is executed inside the try block and if the code is rejected, it is handled with the help of the catch block.
-
-async: It is a keyword that you place in front of a function. It tells JavaScript that this function will contain asynchronous code and will return a Promise.
-
-await: It is used inside an async function. It makes JavaScript wait for a Promise to resolve (or reject) before moving to the next line of code.
+Inside an async function, await pauses that function until the awaited value is ready. Other JavaScript can keep running. If the awaited promise rejects, await throws the rejection reason, which you can handle with try/catch.
 
 >Example of async/await (API calling with async await)
 
 async function userInfo() {
   try {
-    --await waits for the Promise to resolve
-    let response = await fetch("https://jsonplaceholder.typicode.com/users/1");
+    const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
 
-    --await waits for the response to be converted to JSON
-    let data = await response.json();
+    const data = await response.json();
     console.log(data);
   } 
   catch (error) {
@@ -382,8 +379,6 @@ async function userInfo() {
 }
 
 userInfo();
-
---The async/await version is cleaner and easier to understand compare to Promises.
 
 #8)Scope Chain, Lexical Scope (Closure)
 
@@ -492,117 +487,29 @@ especially in larger codebases.
 
 #11) Hoisting Explained
 
-Hoisting is JavaScript's behavior of moving declarations to the top of their scope before code execution.
-With function declarations: The entire function is hoisted, so you can call it before you write it in your code and it works fine.
+Hoisting describes which bindings are available before JavaScript runs the statements in a scope. JavaScript prepares those bindings before execution. The source text stays in place.
 
-With var: The declaration is hoisted to the top, but it's initialized as undefined. So if you use it before the line where you assigned a value, you get undefined, not an error.
+- A var binding is initialized to undefined before the assignment runs.
+- A let or const binding exists from the start of its scope and stays uninitialized until its declaration runs. Reading it during that period throws a ReferenceError. See #12) for the temporal dead zone.
+- A function declaration is available before its line runs.
 
-With let and const: They are hoisted, but they're not initialized. They go into a temporal dead zone from the top of the scope until the line where they're declared. If you try to use them before that line, you get a reference error.
-
-
-Quick Points:
-
-- During the compile phase : It's important to note that hoisting occurs before code execution phase, not during code execution.
-- Variable and function declarations : Both variables and functions are hoisted, means moved to the top of their containing scope.
-  But :-
-->Function declarations are fully hoisted (name and body).
-->Variable declarations are hoisted, but their values are not, only the declarations, not the initializations.
-
->Hosting with variable (var, let, const) 
-
-1. `var`:
-
-During the compilation phase, variables declared with var are hoisted to the top of their containing scope 
-and are automatically initialized to undefined.
-
-- Variables declared with `var` are hoisted to the top of their scope.
-- They are initialized with `undefined` during the hoisting phase.  
-- Accessing them before declaration does not throw an error but returns `undefined`.
-
---Example :
-
-console.log(hoistedVar); // Output: undefined (hoisted but not initialized)
-
-var hoistedVar = 5;
-
-console.log(hoistedVar); // Output: 5
-
-2. `let` and `const`:
-
-- Variables declared with `let` and `const` are also hoisted, but they are not initialized during the hoisting phase.  
-- They remain in the "temporal dead zone" (TDZ) from the start of their scope until the code execution reaches their declaration.  
-- Accessing them before declaration results in a `ReferenceError`.
-
-Example with `let`:
-
-console.log(notHoistedVar); // Throws ReferenceError: Cannot access 'notHoistedVar' before initialization
-
-let notHoistedVar = 10;
-
-Example with `const`:
-
-console.log(notHoistedConst); // Throws ReferenceError: Cannot access 'notHoistedConst' before initialization
-
-const notHoistedConst = 15;
-
->>Hoisting In Function
-
---Function Declarations
-
-Function Declarations: Are hoisted completely (both the name and body), so they can be called before they are 
-defined in the code.
-
-
-Example:
-hoistedFunction(); // This works because hoistedFunction is hoisted
+hoistedFunction();
 
 function hoistedFunction() {
-    console.log("This function is hoisted!");
+  console.log("This function is hoisted!");
 }
 
+A function expression is evaluated when execution reaches it. Before then, the result of trying to call it depends on the variable declaration. Run these snippets separately.
 
---Function Expressions
-
- Function expressions, where you assign a function to a variable, are not hoisted. Only the variable declaration
- is hoisted, not the function assignment ,so calling the function before assignment results in a TypeError.
-
- Arrow Functions (or Functions Assigned to Variables):When you assign a function—whether arrow or even a normal function—to a variable (using var, let, or const), only the variable declaration is hoisted—not the function body.
-
- If you use let or const, the variable is hoisted but remains in a "temporal dead zone" until the line of initialization. Accessing it before initialization throws a ReferenceError.
- If you use var, the variable is hoisted and set to undefined. So if you try to call it before the assignment, you’re calling undefined function that's why we got a TypeError. 
-
---Example:
-
-a()  //TypeError: a is not a function
-
+a(); // TypeError because a currently holds undefined
 var a = function () {
-  console.log("Hey I am a function")
-}
+  console.log("Hello");
+};
 
-
-b()  //ReferenceError: Cannot access 'b' before initialization
-
-let b = function () {
-  console.log("Hey I am a function")
-}
-
-
-> Key Differences Between `var`, `let`, and `const` in Hoisting:
-
-| Declaration Type | Hoisted       | Initialized           | Access Before Declaration     |
-|----------------------|-------------------|---------------------------|-----------------------------------|
-| `var`                | Yes               | Initialized to `undefined`| Allowed, returns `undefined`.     |
-| `let`                | Yes               | Not initialized (TDZ)     | Throws `ReferenceError`.          |
-| `const`              | Yes               | Not initialized (TDZ)     | Throws `ReferenceError`.          |
-
-
-> Conclusion
-
-- Function Declarations: Hoisted entirely (both name and function body).
-- Function Expressions: Only the variable declaration is hoisted, not the function assignment.
-- Variable Declarations : `var` variables are hoisted and automatic initialized with `undefined`, while `let` 
-and `const` variables are hoisted but not initialized (temporal dead zone) and gives ReferenceError ( ReferenceError: Cannot access 'variable' before initialization )
-
+b(); // ReferenceError because b is still in the temporal dead zone
+const b = function () {
+  console.log("Hello");
+};
 
 #12)Temporal Dead Zone (TDZ)
 
@@ -623,9 +530,9 @@ so you can access var before declaration, but it just return undefined instead o
 -var is hoisted and initialized with undefined, so you can access it before declaration.
 -let and const are also hoisted, but they are not initialized immediately, This means they exist in a "Temporal Dead Zone" from the start of the block until the
 execution reaches the declaration.
--TDZ only happen with let and const not with var.
+-let, const, and class declarations have a TDZ. A var binding is initialized to undefined.
 
---Example
+--Examples of var, let, and const. Run each declaration example separately.
 
 console.log(myVar); // Output: undefined ( it hoisted but initialized with `undefined`)
 var myVar = 10;
@@ -637,306 +544,84 @@ console.log(myConst); // Uncaught ReferenceError: Cannot access 'myConst' before
 const myConst = 30;
 
 
-#13) undefined vs Not define vs null vs NaN
+#13) undefined, undeclared names, null, and NaN
 
-> undefined: This occurs when a variable or function is declared, but no value is assigned to them. When we try to access that variable, it gives us "undefined."
+undefined is a value. You can see it when reading a missing property, reading a variable declared without an initializer, or calling a function that returns no value.
 
---->Variable or function is declared, but no value is assigned to them.
+let value;
+console.log(value);         // undefined
+console.log({}.missingKey); // undefined
 
-Example:
+An undeclared name has no binding in the current scope or its outer scopes. Reading it directly throws a ReferenceError.
 
-let b ;
-console.log(b); -->undefined
+console.log(missingName); // ReferenceError when no such name was declared
 
-console.log(a); -->Logs "undefined" because 'a' is hoisted but not initialized yet.
-var a = 10;
+null is commonly used to show the intentional absence of a value.
 
-function c() {
-//nothing
-}
+const profile = { middleName: null };
+console.log(profile.middleName); // null
 
-console.log(c()); -->'c()' returns undefined because the function has no return statement.
+NaN is a special numeric value. It can result from an invalid calculation or a failed conversion to a number.
 
-> ReferenceError:Not Define :- This happens when a variable or function is not declared and we are trying to access it. Since the declaration is missing, we can't initialize it either.
-
-var b = 20;
-
-console.log(a); --> Throws " ReferenceError: a is Not defined " because 'a' is never declared.
-
-function x() {
-  return "Hi";
-}
-console.log(value()); --> Throws " ReferenceError: value is Not defined " because 'value' is not declared or defined.
-
-> null: "null" is explicitly assigned to a variable (We need to explicitly assign "null"). It represents the intentional absence of any object value. It’s a bit strange 😂, but it’s true.
-
-let info = {
-  name: "Rahul",
-  middleName: null, // We explicitly set 'middleName' to null.
-  lastName: "Turkar"
-};
-
-console.log(info.middleName); // Logs "null" because we explicitly set it to null.
-
->NaN (Not a Number)
-
-NaN stand for Not a Number, NaN typically occurs when a mathematical operation or a conversion fails, such as 
-trying to convert a non-numeric value to a number. For example, using Number('hello') would result in NaN 
-because 'hello' cannot be converted into a valid number.
-
-In JavaScript, NaN occurs when you try to convert a value (like a string) into a number, but the conversion fails, resulting in
-an invalid number (In simple lang we try to convert value like string into number and it's failed then it's gives NaN)
+const result = Number("hello");
+console.log(result);               // NaN
+console.log(Number.isNaN(result)); // true
 
 #14) Global Execution Context and Execution Context (Detailed)
 
-The Global Execution Context (GEC) is the default execution environment where JavaScript code starts running. It is the first execution context created when a JavaScript program Begins Execution (before any code is executed), means the global execution context is created first, even before any code runs.
+An execution context keeps track of what JavaScript is running and which bindings it can access. A classic script runs its top-level code in a global execution context. ES modules have their own top-level scope.
 
-All the code runs inside the Global Execution Context. When a function is called, a new Function Execution Context is created for it. However, that function context still runs inside the Global Execution Context. In other words, everything starts and ends within the Global Execution Context.
+Before a classic script runs its statements, JavaScript prepares its declarations. Function declarations are ready to call, var bindings start as undefined, and let and const bindings remain uninitialized until their declarations run. See #11) and #12) for examples.
 
-So, JavaScript first creates the Global Execution Context, and then creates additional Function Execution Contexts whenever functions are invoked.
-
---Global Execution Context has two main phases:
-
-1. Memory Creation Phase (Hoisting Phase)
-2. Code Execution Phase
-
-1️⃣ Memory Creation Phase (Hoisting Phase)
-
-- Memory is allocated for variables and functions.
-- Function declarations are hoisted with their entire function body.
-- During hoisting, only the declaration of variables is hoisted, not the initialization and Function declarations are hoisted with their entire function body.
-- Variables declared with `var` are hoisted and initialized with `undefined`.
-- Variables declared with `let` and `const` are also hoisted, but they remain in the Temporal Dead Zone (TDZ).
-- The `this` value is initialized.
-  - In browsers → `window`
-  - In Node.js → `{}` object
-
-2️⃣ Code Execution Phase
-
-- JavaScript executes code line by line.
-- Variables are assigned their actual values when their assignment statements are executed.
-- When a function is called:
-  - A new Function Execution Context is created.
-  - It is pushed onto the Call Stack above the Global Execution Context.
-- After the function finishes execution:
-  - Function Execution Context is removed (popped) from the Call Stack.
-- The Global Execution Context remains in the Call Stack until the entire program finishes execution. At the end, the Global Execution Context is removed from the Call Stack.
-
---What is a Function Execution Context?
-
-- A Function Execution Context is created whenever a function is invoked.
-- Each function call creates a new execution context.
-- Execution contexts are managed using the Call Stack.
-- The Call Stack follows the LIFO principle (Last In, First Out).
-
---Example Flow
-
-1️⃣ Global Execution Context is created  
-2️⃣ Memory Creation Phase runs  
-3️⃣ Code Execution Phase begins  
-4️⃣ Variables receive their assigned values  
-5️⃣ A function is called → a new Function Execution Context is created  
-6️⃣ The Function Execution Context is pushed onto the Call Stack  
-7️⃣ Function execution completes → its execution context is popped from the Call Stack  
-8️⃣ The remaining global code continues executing
-9️⃣ Program ends → Global Execution Context is removed from the Call Stack
-
-
---Key Takeaways
-
-- JavaScript allocates memory before executing code.
-- Global Execution context has two phases: Memory Creation Phase and Code Execution Phase.
-- Hoisting occurs during the Memory Creation Phase.
-- The Call Stack manages the order of execution.
-- Every time a function is called, a new Function Execution Context is created.
-- The Global Execution Context is the base execution context of every JavaScript program.
+When a regular function is called, its execution context goes on top of the call stack. When the function returns, that context comes off the stack and its caller resumes. The most recent active call is on top. When a script finishes, its execution context leaves the stack. Global bindings can still be available to later code in the same environment.
 
 #15) Event Loop
 
-JavaScript is a single-threaded language, meaning it executes code line by line. When asynchronous operations are involved, they are managed by the Event Loop, which ensures non-blocking execution.
+The browser's event loop coordinates tasks such as running a script or calling a timer callback. The code in the current task runs until the task is complete. Long synchronous work can delay other tasks and keep the page from responding.
 
-> ⚠️ Note:
+Promise handlers and async function continuations run as microtasks when they are ready. The browser drains the microtask queue after the current task finishes and the stack is empty. Any microtasks added during that checkpoint run before the browser moves on to another task.
 
-The event loop is not part of the JavaScript language itself. On the frontend, the browser provides the event loop, and on the backend, if you are using Node.js, Node.js provides the event loop.
+The browser manages timer delays and network I/O. A timer makes its callback eligible to run in a later task. A promise handler gets queued as a microtask when the relevant promise settles.
 
-The JavaScript engine (such as V8 in Chrome, Brave, and Microsoft Edge, SpiderMonkey in Firefox, and JavaScriptCore/Nitro in Safari) is responsible for parsing and executing JavaScript code. The event loop and the JavaScript engine are separate components that work together to handle asynchronous operations but both are present in browser.
-
---Extra Info:
-In browsers, the event loop is provided by the browser. In Node.js, the event loop is implemented using the libuv library, which is written in C and handles asynchronous operations.
-
-
->How the Event Loop Works:
-
---In short
-Web APIs → Queues (Microtask Queue, Task Queue) → Call Stack = Event Loop
-
-> 1️⃣ Execution of Synchronous Code
-
-JavaScript first executes all synchronous code in the Call Stack.
-JavaScript does not process asynchronous tasks until the Call Stack becomes empty.
-
-This means all synchronous code is fully executed first. After that, JavaScript starts handling asynchronous operations with the help of the Event Loop.
-
-
-> 2️⃣ Asynchronous Code is Handled by Web APIs
-
-When the JavaScript engine encounters an asynchronous operation 
-(e.g., `setTimeout`, `fetch`, or event listeners), it delegates these tasks to the Web APIs provided by the browser environment.
-
-These Web APIs handle the operations in the background, keeping the Call Stack free so that JavaScript can continue executing other code.
-
-
-> 3️⃣ Asynchronous Tasks Are Moved to Queues
-
-Once the Web APIs finish their operations, their callbacks are placed into specific queues:
-
---Microtask Queue (Higher Priority)
-
-Handles smaller, high-priority asynchronous operations.
-
-Includes:
-`Promise.then`
-`Promise.catch`
-`Promise.finally`
-`queueMicrotask`
-`MutationObserver`
-
-Tasks in the Microtask Queue are always executed before tasks in the Task Queue.
-
-
--- Task Queue / Macrotask Queue (Lower Priority)
-
-Handles standard asynchronous tasks such as timers and DOM events.
-
-Includes:
-`setTimeout`
-`setInterval`
-`event listeners`
-`setImmediate` (in some environments such as Node.js)
-
-Tasks in the Task Queue are executed only after the Microtask Queue is completely empty.
-
-
-> 4️⃣ Moving Tasks to the Call Stack
-
-The Event Loop continuously monitors the system and follows these steps:
-
-1. Check whether the Call Stack is empty.
-2. If Call Stack is empty and if the Microtask Queue contains tasks, execute all microtasks first by pushing them to the Call Stack.
-3. After the Microtask Queue is empty, moves task from the Task Queue to the Call Stack.
-
-This cycle repeats continuously, enabling JavaScript to perform non-blocking asynchronous execution efficiently.
-
-
---- Role of the Event Loop
-
-The Event Loop is the mechanism that:
-
-- Handles asynchronous code with the help of Web APIs and Queues.
-- Monitors the Call Stack and the queues.
-- Prioritizes Microtasks over Task Queue items.
-- Ensures that the JavaScript engine processes events and tasks in the correct order without blocking the UI or the main thread.
-
-👉 This continuous cycle of checking the Call Stack and managing asynchronous queues is what we call the Event Loop.
-
-
----Example for Better Understanding
-
-console.log("Start"); 
+console.log("Start");
 
 setTimeout(() => {
-    console.log("Inside setTimeout"); 
+  console.log("Inside setTimeout");
 }, 0);
 
 Promise.resolve().then(() => {
-    console.log("Inside Promise");
+  console.log("Inside Promise");
 });
 
 console.log("End");
 
----Execution Flow
-
-1️⃣ Synchronous Code Execution: `"Start"` is logged first.  
-2️⃣ setTimeout and Promise goes to Web APIs and waits.  
-3️⃣ Promise goes to Microtask Queue and setTimeout goes into Task queue.
-4️⃣ Synchronous code completes, logging `"End"`.  
-5️⃣ Microtask Queue executes first, logging `"Inside Promise"`.  
-6️⃣ Task Queue executes next, logging `"Inside setTimeout"`.  
-
-Final Output:  
+Final output
 
 Start
 End
 Inside Promise
 Inside setTimeout
 
+#16) Primitive Values and Object References
 
->Key Takeaways
-
-- Synchronous code runs first in the Call Stack.  
-- Asynchronous tasks go to Web APIs and are queued.  
-- Microtask Queue has higher priority than the Task Queue.  
-- The Event Loop ensures tasks are executed properly in the right order. 
-
-
-#16)Primitive Data Types (Store in a Stack ) & Non-Primitive (Store in a Heap)
-
->Primitive Data Types
-
-Examples: String, Number, Boolean, Null, Undefined;
-
-Copied by Value: When a primitive value is assigned to another variable, a new copy of the value is created. Any changes made to the new variable do not affect the original variable, because they store separate copies of the value.
-
-Stored in Stack: These values are stored directly in the stack memory.
-
-> Non-Primitive (Reference) Data Types
-
-Examples: Object, Array, Function
-
-Non-Primitive(Reference) Data Types are mutable, meaning their values can be changed without creating a new object, changing the same memory block.
-
-Non-Primitive Data Types are stored in the Heap. They are accessed via references,so changes to a reference will affect the original data.
-
-- Examples :
-
->Immutable: cannot change
+Primitive values include strings, numbers, bigints, booleans, symbols, null, and undefined. A primitive value is immutable. Assigning it to another variable copies the value. Reassigning either variable only changes that variable.
 
 let oldProfile = "Front End Developer";
 let newProfile = oldProfile;
 
 newProfile = "Full Stack Developer";
+console.log(oldProfile); // "Front End Developer"
 
-console.log(oldProfile); // Output: Front End Developer
-console.log(newProfile); // Output: Full Stack Developer
+Arrays and functions are objects in JavaScript. When you assign an object to another variable, both variables refer to the same object. A property change is visible through both variables if the change is allowed. Reassigning one variable leaves the other variable's reference in place.
 
->Mutable:can change
+const arr = [1, 2, 3, 4, 5];
+let change = arr;
 
-let userInfo={
-    name:'ram',
-    age:"21"
-}
+change[0] = 8888;
+console.log(arr); // [8888, 2, 3, 4, 5]
 
-let newAge=userInfo.age="23"
-
-console.log(userInfo.age);//23
-console.log(newAge);//23
-
-
-let arr=[1,2,3,4,5];
-let change=arr;
-
-change[0]=8888;
-console.log(change);//8888
-console.log(arr);//8888
-
->Summary :
-
-- Primitive Data Types -> Store in Stack -> Immutable,values cannot be changed -> Any modification results in the 
-creation of a new value -> String,numbers etc.
-
-- Non-Primitive Data Types -> Store in Heap -> Mutable,values can be changed -> Values can be changed without creating a new 
-object -> Array,objects,function etc.
-
+change = [0];
+console.log(arr); // [8888, 2, 3, 4, 5]
 
 #17) `Destructuring`, `Spread operator`, and `Rest operator`
 
@@ -1185,7 +870,7 @@ The for loop is used to repeat a block of code a specific number of times.
 
 --4)For in loop ( For in loop for object )
 
- The for...in loop is used to iterate over the properties (keys) of an object.
+ for...in visits an object's enumerable string keys, including inherited keys.
 
  const info={
    name:"yash mishra",
@@ -1223,7 +908,7 @@ we need to use it this way: console.log(arr[a]) instead of console.log(a).
 ??? Can we use for of loop with objects?
 
 Ans=>we cannot use a for...of loop directly with objects because for...of is designed to iterate over iterable objects, like 
-arrays, strings, maps, and sets. Objects are not inherently iterable.However, you can use for...of with objects indirectly 
+arrays, strings, maps, and sets. Plain objects are not iterable by default. However, you can use for...of with them indirectly
 by iterating over their properties using methods like Object.keys(), Object.values(), or Object.entries()
 
 example : 
@@ -1239,15 +924,10 @@ for (let value of Object.values(info)) {
 
 forEach(value,index,array)
 
-- `forEach` is specifically for arrays and uses a callback function. With `forEach`, we can access the index number, 
-but we cannot use `break` or `continue` statements.
+- Array.prototype.forEach() calls a callback for array elements and passes each element's index. Its callback cannot use break or continue to control the iteration.
 
 - `for...of`** is for iterables, including arrays, strings, etc. In a `for...of` loop, we can use `continue` and `break
 ` statements but cannot directly access the index number (unless using `Array.entries()`).
-
--- `forEach` is only for arrays and has a callback function. With `forEach`, we can access the index number, but we cannot use `break` 
--- or `continue` statements. `for...of` is for iterables, including arrays, strings, etc. In a `for...of` loop, 
--- we can use `continue` and `break` statements but cannot directly access the index number.
 
 --ForEach Example
 
@@ -1631,17 +1311,14 @@ companies.forEach((company, index, array) => {
 
 ---Example
 let data=companies.filter((company) => {
-  if (company.category === "Service Based") {
-    return company.name;
-  }
+  return company.category === "Service Based";
 });
 
 console.log(data);
 
 >map
 
-So, with the help of map(), we can modify each element in the array.Even though we might try using filter()
-for that there is no issue but it’s not meant for modifying it's meant for selecting.
+map() builds a new array from the values returned by its callback. filter() selects the elements that pass a condition.
 That’s why JavaScript provides separate higher-order functions for different tasks like map
 for transforming, filter for selecting, and forEach for looping.
 
@@ -1778,7 +1455,7 @@ console.log(spliced); // 👉 [2, 3]
 console.log(arr);     // 👉 [1, 4, 5] ❌ Original changed
 
   ❌ Modifies original array
-  🧠 Syntax: `array.splice(startIndex, deleteCount, replacementItems)`
+  🧠 Syntax: `array.splice(startIndex, deleteCount, ...replacementItems)`
   🧨 Can delete, insert, or replace items
 
 

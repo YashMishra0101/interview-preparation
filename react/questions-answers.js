@@ -1,6 +1,8 @@
 /*
 # React Interview Questions and Answers
 
+--Total: 27 Questions
+
 # 1) What is a component in React?
 
 A component is a function that returns JSX and is used to build the UI in React. Reusability is one of the main advantages of components (but a component doesn't necessarily have to be reusable. Even a page can be a component)
@@ -108,64 +110,19 @@ Context API is a React feature used to share data across multiple components wit
 
 # 12) How do `Link`, `NavLink`, and `useNavigate` differ?
 
->In short 
+- Link renders a link to another route. NavLink also tells you whether its destination is active, which helps style navigation menus.
+- useNavigate() returns a function for programmatic navigation. Call the Hook at the top level of a component, then use the returned function in a handler or an effect.
 
-“`Link` and `NavLink` are JSX components used only inside the return statement for static navigation, while `useNavigate` is a hook used inside JS logic or functions for dynamic navigation and it can also handle going forward or backward.”
-
->In Deep
-
--- `Link` and `NavLink`
-
-✅ Used only inside JSX
-❌ Cannot be used inside JavaScript logic or functions
-
-They are React components, not functions or hooks.
-So they can only appear in your JSX return part, like this:
-
-return (
-  <div>
-    <Link to="/home">Home</Link>
-    <NavLink to="/about">About</NavLink>
-  </div>
-);
-
-🧠 They are perfect for:
-
-  Static navigation (when a user clicks something)
-  Menus, navbars, or in-page links
-  Showing which page is "Active" (`NavLink` only)
-
-
--- `useNavigate`
-
-✅ Used inside JS logic or functions
-❌ Cannot be used directly in JSX
-
-It’s a hook, not a component.
-You call it in your logic to navigate programmatically.
-
-Example:
+<Link to="/home">Home</Link>
+<NavLink to="/about">About</NavLink>
 
 const navigate = useNavigate();
 
 function handleLogin() {
-  // after successful login
-  navigate("/dashboard"); // redirects user dynamically
+  navigate("/dashboard"); // Navigate after a successful login
 }
 
-You can also use:
-
-navigate(-1); // go back
-navigate(1);  // go forward
-
---🧠 It’s perfect for:
-
-  Redirecting after actions (like login, logout, form submission)
-  Conditional navigation (like “if user not logged in → go to /login”)
-  Going back or forward in history
-
--- 🔸 Link / NavLink = JSX Components → used for static navigation
--- 🔸 useNavigate = Hook → used for dynamic navigation (logic-based)
+// navigate(-1) moves back one entry in the browser history when available.
 
 ## JavaScript and tooling
 
@@ -188,7 +145,7 @@ import { Add } from "./Add"; // named import
 Optional chaining is a feature in JavaScript that allows you to safely access properties of an object or call functions without running into errors when a value in the chain is undefined or null. Normally, if you try to access a property of undefined or null, JavaScript throws an error and your app may crash. Optional chaining solves this problem by using the ?. operator. When you write object?.property, JavaScript first checks if object is defined. If it is, it returns the property value. If it is undefined or null, it simply returns undefined instead of throwing an error. This makes your code cleaner and safer, especially when working with data from APIs, where some properties might be missing or delayed.
 
 --In simple language
-Optional chaining basically ensures that if any part of the chain is undefined or null, it won’t throw an error. Instead, it simply returns undefined. This keeps your code clean and prevents unexpected crashes, especially when dealing with asynchronous data or nested objects.
+Each optional step checks the value directly before it. For example, user.contact?.phone handles a missing contact when user exists. Use user?.contact?.phone if user might also be missing.
 
 --Examples:
 >1
@@ -200,8 +157,8 @@ const user = {
 };
 
 console.log(user.address.city);  // "Delhi"
-console.log(user.contact.phone); // ❌ Error: Cannot read properties of undefined
 console.log(user.contact?.phone); // ✅ undefined (safe)
+console.log(user.contact.phone); // ❌ Error: Cannot read properties of undefined
 
 >2
 const data = undefined;
@@ -241,25 +198,227 @@ but it will not automatically upgrade to version 20.0.0 (because major version c
 
 # 17) What is the difference between the `react` and `react-swc` Vite templates?
 
-( pnpm create vite my-react-app --template react vs pnpm create vite my-react-app --template react-swc )
+The templates use different Vite plugins. With Vite 8, the react template uses @vitejs/plugin-react, which uses Oxc for JSX transformation and supports React Fast Refresh. The react-swc template uses @vitejs/plugin-react-swc, which uses SWC during development and supports SWC plugins.
 
-=> First learn what is Babel (Please see : In "JsQuestion.js" section question number "#38")
+The setup depends on the Vite and plugin versions. Check the project's vite.config file to see which plugin it uses.
 
---template react
-->Use Babel
-->Written in Javascript
-->Traditional, well-established tool but slower
+Vite plugin reference
+https://vite.dev/plugins/
 
---template react-swc :
-->Use (SWC-Speedy Web Compiler)
-->Written in Rust (much faster than JavaScript-based Babel)
-->Faster ( Significantly faster compilation and Hot Module Replacement (HMR) )
-->SWC is typically 20-70x faster than Babel because it's written in Rust instead of JavaScript. You'll notice:
--Faster initial dev server startup
--Faster hot reloads when you save files
--Faster production builds
+For the roles of transpilers and bundlers, see javascript/questions.js #22).
 
-SWC does exactly the same job as Babel - both transpiling modern JS for browser compatibility AND converting JSX. It's just written in Rust, making it much faster.
+## React interview practice
 
-For most modern React projects, --template react-swc is the better choice. The speed improvements are noticeable, and SWC supports all standard React/JSX features. Unless you have a specific need for Babel plugins, go with SWC!
+# 18) Why do React lists need keys? What can go wrong if you use the array index as a key for a list that can change order?
+
+React uses keys to match each child with the same item across renders. If a row moves, a stable key lets its state move with it. With an index key, React can associate that state with the position, which may now show a different item.
+
+Use an ID from the data. Keys must be unique among siblings and stable across renders. React uses key internally, so pass the ID separately if the child needs it as a prop.
+
+```jsx
+function ApplicationList({ applications }) {
+  return (
+    <ul>
+      {applications.map((application) => (
+        <li key={application.id}>{application.title}</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+# 19) What is the difference between a controlled input and an uncontrolled input? Show a controlled search field.
+
+For a controlled input, React state supplies the value and onChange updates it. For an uncontrolled input, the DOM tracks the current value. You can give it an initial value with defaultValue and read it on submit through FormData or through a ref.
+
+```jsx
+import { useState } from "react";
+
+function SearchField() {
+  const [query, setQuery] = useState("");
+
+  return (
+    <label>
+      Search applications
+      <input value={query} onChange={(event) => setQuery(event.target.value)} />
+    </label>
+  );
+}
+```
+
+# 20) Starting at 0, what does this click handler log and what does the counter display after one click? Rewrite it so the counter increases by 2.
+
+```jsx
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  function handleClick() {
+    setCount(count + 1);
+    setCount(count + 1);
+    console.log(count);
+  }
+
+  return <button onClick={handleClick}>{count}</button>;
+}
+```
+
+The handler logs 0 and the next render displays 1. Inside the same handler, count is the value from that render. Both calls ask React to set it to 1, and React processes the updates after the handler finishes.
+
+Use functional updates when each update depends on the result of the previous one.
+
+```js
+setCount((previousCount) => previousCount + 1);
+setCount((previousCount) => previousCount + 1);
+```
+
+# 21) How would you update the status of one application in a state array while preserving the other records?
+
+Given a target id and a new status, use map() to create a new array. Create a new object for the matching item and keep the existing objects for the other items. In this example, setApplications is the setter from useState.
+
+```js
+function updateStatus(id, status) {
+  setApplications((previousApplications) =>
+    previousApplications.map((application) =>
+      application.id === id ? { ...application, status } : application
+    )
+  );
+}
+```
+
+The functional update reads the latest queued state. A shallow copy of the array would still share its item objects, so change the matching item by copying it as well.
+
+# 22) How do the three forms of the useEffect dependency argument differ? Write an effect that starts a timer, restarts it when the delay changes, and stops it when the component is removed.
+
+- Omitting the argument runs setup after every commit of the component.
+- An empty array runs setup on mount. A remount starts a new setup.
+- An array with dependencies runs setup on mount and after a commit where a dependency changed. Include the reactive values your effect uses.
+
+React runs cleanup before the next setup and when the component unmounts. In Strict Mode, React can run an extra setup and cleanup cycle in development to check that the cleanup works.
+
+```jsx
+import { useEffect } from "react";
+
+function Timer({ delay }) {
+  useEffect(() => {
+    const timer = setInterval(() => console.log("Tick"), delay);
+    return () => clearInterval(timer);
+  }, [delay]);
+
+  return null;
+}
+```
+
+# 23) What are the Rules of Hooks for useState and useEffect? Why can an early return break this component, and how would you fix it?
+
+```jsx
+import { useState } from "react";
+
+function Details({ visible }) {
+  if (!visible) return null;
+
+  const [expanded, setExpanded] = useState(false);
+  return (
+    <button onClick={() => setExpanded(!expanded)}>
+      {expanded ? "Hide details" : "Show details"}
+    </button>
+  );
+}
+```
+
+Call these Hooks at the top level of a React function component or a custom Hook, before conditional returns. React relies on their call order to match each Hook with its state. Moving useState above the visibility check ensures the same call whether visible is true or false.
+
+```jsx
+import { useState } from "react";
+
+function Details({ visible }) {
+  const [expanded, setExpanded] = useState(false);
+
+  if (!visible) return null;
+
+  return (
+    <button onClick={() => setExpanded((previous) => !previous)}>
+      {expanded ? "Hide details" : "Show details"}
+    </button>
+  );
+}
+```
+
+# 24) What is a custom Hook? Write useToggle() and explain what happens when two components call it.
+
+A custom Hook is a reusable function that calls Hooks. Its name starts with use. Each call to useToggle() below gets its own boolean state, so toggling one component does not toggle the other.
+
+```js
+import { useState } from "react";
+
+function useToggle(initialValue = false) {
+  const [value, setValue] = useState(initialValue);
+
+  function toggle() {
+    setValue((previous) => !previous);
+  }
+
+  return [value, toggle];
+}
+```
+
+# 25) Build a React component that loads users from /api/users and renders loading, error, empty, and success states. Assume the endpoint returns an array of users with id and name fields.
+
+Start with the loading state. Check the HTTP status before reading the JSON body. Cleanup lets the component ignore an old response if the effect is torn down while the request is still running.
+
+```jsx
+import { useEffect, useState } from "react";
+
+function UserList() {
+  const [result, setResult] = useState({ status: "loading" });
+
+  useEffect(() => {
+    let ignore = false;
+
+    async function loadUsers() {
+      try {
+        const response = await fetch("/api/users");
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        const users = await response.json();
+        if (!ignore) setResult({ status: "success", users });
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "Could not load users.";
+        if (!ignore) setResult({ status: "error", message });
+      }
+    }
+
+    loadUsers();
+    return () => {
+      ignore = true;
+    };
+  }, []);
+
+  if (result.status === "loading") return <p>Loading users...</p>;
+  if (result.status === "error") return <p role="alert">{result.message}</p>;
+  if (result.users.length === 0) return <p>No users found.</p>;
+
+  return (
+    <ul>
+      {result.users.map((user) => (
+        <li key={user.id}>{user.name}</li>
+      ))}
+    </ul>
+  );
+}
+```
+
+# 26) What is the difference between props and state? If a search input and a results list are siblings, where should the search text live?
+
+Props are inputs a parent passes down. State is a value the component owns and can update. Put the shared search text in the closest common parent so there is one current value. Pass it to the search input along with an update callback, and pass the filtered results to the list.
+
+# 27) How do React.memo(), useMemo(), and useCallback() differ? Give a situation where each can help.
+
+- React.memo() can let a component skip a parent-driven render when its props stay the same. For example, a results list can skip work when an unrelated parent state value changes. Its own state and the context it reads can still cause updates.
+- useMemo() caches a calculation between renders while its dependencies stay the same. It can help when filtering a large list is expensive.
+- useCallback() caches a function reference while its dependencies stay the same. That can help when passing a callback to a memoized child that would otherwise receive a new function on every render.
+
+These tools are performance optimizations. The component should produce the right result with or without them.
+
 */
