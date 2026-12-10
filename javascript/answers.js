@@ -4,29 +4,27 @@
 # Note
 > The numbering matches questions.js. Run each example separately, including any setup from the matching question.
 
---Total: 35 Questions
+--Total: 56 Questions
 
-#Ans 1) Type coercion and equality
+## Language basics
 
-See concepts.js #20) for implicit coercion and explicit conversion.
+#Ans 1) Type coercion and explicit conversion
 
-"105" (string)
-5 (number)
-15 (number)
-true (boolean)
-false (boolean)
+The results are "105" (string), 5 (number), and 15 (number).
 
-In this example, Number("10") explicitly converts the string before addition. == can coerce operands before comparing, so "5" == 5 is true. === compares without coercion, so "5" === 5 is false.
+The first + converts 5 to a string and concatenates. The subtraction converts "10" to a number implicitly. Number("10") explicitly converts it before the last addition.
 
-#Ans 2) Scope, hoisting, and the temporal dead zone
+#Ans 2) var, let, and const
 
-See concepts.js #1) for var, let, and const, #11) for hoisting, and #12) for the temporal dead zone.
-
-The first log prints undefined. Inside the block, let count shadows the outer count throughout the block. The second log throws a ReferenceError because the inner count has yet to be initialized.
+Inside a function, var is scoped to the function. let and const are scoped to the enclosing block. You can reassign var and let bindings. const requires an initial value and prevents reassignment of the binding. An object held by a const binding can still have its properties changed.
 
 #Ans 3) for...in vs. for...of
 
-See concepts.js #19), under for...in and for...of. for...in can also visit inherited keys. Object.entries() gives this example only the object’s own enumerable string-keyed entries.
+for...in loops over enumerable string property names, including inherited ones. for...of loops over the values of an iterable, such as an array.
+
+#Ans 4) Using for...of with Object.entries()
+
+Object.entries() gives you an array containing one [key, value] pair per own enumerable string property. Loop over that array and destructure each pair.
 
 const user = { name: "Yash", age: 23 };
 
@@ -34,44 +32,68 @@ for (const [key, value] of Object.entries(user)) {
   console.log(key, value);
 }
 
-#Ans 4) Destructuring, rest, and spread
+#Ans 5) Loose and strict equality
 
-const settings = { ...defaults, ...preferences };
-const { theme, ...remainingSettings } = settings;
+The first comparison returns true. Loose equality can convert operands of different types, so "5" compares equal to 5. The second comparison returns false because strict equality checks without converting the operands.
 
-console.log(theme);             // "dark"
-console.log(remainingSettings); // { language: "en", notifications: false }
+#Ans 6) Primitive values and shared object references
 
-See concepts.js #17) for destructuring, rest, and spread. The later spread takes precedence for shared keys.
+See concepts.js #16) for primitive and object assignments.
 
-#Ans 5) Array mutation
+10 11
+applied draft
 
-const middle = items.slice(1, 3);
-console.log(middle); // ["draft", "review"]
+snapshot keeps the original number. current and application initially refer to the same object, so assigning current.status changes the object visible through application. Reassigning current then makes it refer to a different object.
 
-const removed = items.splice(1, 2, "updated");
-console.log(removed); // ["draft", "review"]
-console.log(items);   // ["start", "updated", "end"]
+#Ans 7) undefined vs. null
 
-See concepts.js #24) for slice() and splice(). map(), filter(), and concat() return new arrays. A callback passed to map() or filter() can still mutate objects it receives.
+The output is undefined, then null. Reading a property that is missing gives undefined. Here theme was explicitly assigned null to represent an empty value.
 
-#Ans 6) Shallow and deep copies
+#Ans 8) NaN and Number.isNaN()
 
-const deep = structuredClone(user);
-const shallow = { ...user };
+The output is NaN, false, true. NaN is a numeric value that can result from a failed conversion or invalid calculation. Number.isNaN() only checks whether the given value is already NaN. It does not convert strings first.
 
-shallow.address.city = "Pune";
-deep.address.city = "Mumbai";
+#Ans 9) Assignment to an undeclared name
 
-console.log(user.address.city);    // "Pune"
-console.log(deep.address.city);    // "Mumbai"
-console.log(deep.createdAt instanceof Date); // true
+If the name has no existing binding, an assignment such as total = 10 can create a property on the global object in a non-strict script. In strict mode, the assignment throws a ReferenceError. ES modules run in strict mode automatically.
 
-A shallow copy creates a new outer object that shares nested references with the original. structuredClone() copies supported nested values independently, including arrays, plain objects, Date, Map, and Set. It also handles circular references. An own enumerable function property causes a DataCloneError.
+#Ans 10) Optional chaining
 
-#Ans 7) Closures and lexical scope
+The first line prints 0. The second line prints undefined. Optional chaining stops that part of the property access when the value on its left is null or undefined.
 
-See concepts.js #8) for lexical scope and #9) for closures. Each call to createCounter() creates a separate count binding.
+#Ans 11) Nullish coalescing vs. logical OR
+
+The lines print 0 and 10. ?? uses its fallback only for null or undefined. || uses its fallback for any falsy value, including 0, false, and an empty string.
+
+## Scope and execution
+
+#Ans 12) Lexical scope
+
+It prints "outside". JavaScript resolves the name using the scopes where showMessage() was defined. The message variable inside run() belongs to run() and is outside showMessage()'s scope.
+
+#Ans 13) Temporal dead zone
+
+The first log prints undefined because the function's var binding exists and starts as undefined before the assignment. The second log throws a ReferenceError. The inner let shadows the outer count throughout the block, but its binding stays uninitialized until the declaration runs. That part of the block is the temporal dead zone.
+
+#Ans 14) Function declarations and expressions
+
+See concepts.js #11) for function hoisting and #12) for the temporal dead zone.
+
+Snippet A logs "Hello". Snippet B throws a ReferenceError because the const binding has yet to be initialized. With var, the binding holds undefined before assignment, so calling it throws a TypeError.
+
+#Ans 15) Global execution context
+
+The global execution context is the context in which the browser runs a classic script's top-level code. Before the statements run, JavaScript prepares the script's declarations. Top-level function declarations are available, var bindings start as undefined, and let and const bindings stay uninitialized until their declarations are evaluated. ES modules have their own top-level scope.
+
+#Ans 16) Call stack
+
+The output is "outer starts", "inner runs", then "outer ends".
+
+The call stack tracks execution contexts in last-in, first-out order. Calling outer() puts its context on the stack. Calling inner() puts another context on top and pauses outer(). When inner() returns, its context comes off the stack and outer() resumes. The outer() context comes off the stack when it returns.
+
+#Ans 17) Closures
+
+A closure lets a function keep access to bindings from its surrounding scope. Each call to createCounter() creates a separate count binding that stays accessible to the increment function.
 
 function createCounter() {
   let count = 0;
@@ -82,13 +104,24 @@ function createCounter() {
   };
 }
 
-#Ans 8) this in regular and arrow functions
+#Ans 18) Loop bindings and asynchronous callbacks
+
+The first loop logs 3, 3, 3. All callbacks close over the same var binding, and the loop has already assigned 3 by the time the callbacks run. The second loop logs 0, 1, 2 because a let declaration in the loop header creates a separate binding for each iteration.
+
+Switch var to let, as in the second loop. If var must stay, capture its current value in a block-scoped constant for each callback.
+
+for (var i = 0; i < 3; i++) {
+  const index = i;
+  setTimeout(() => console.log(index), 0);
+}
+
+#Ans 19) this in regular and arrow functions
 
 The output is true, undefined, true.
 
 For a regular function, this depends on how it is called. Calling user.getReceiver() supplies user as the receiver. Calling the detached function as getReceiver() supplies undefined in strict mode. An arrow function captures this from its surrounding scope. The arrow returned by user.makeReader() keeps the this of that method call.
 
-#Ans 9) call(), apply(), and bind()
+#Ans 20) call(), apply(), and bind()
 
 call() invokes the function immediately with individual arguments. apply() also invokes it immediately and accepts the arguments as an array or other array-like object. bind() returns a new function with a fixed receiver and optionally prefilled arguments for a later call.
 
@@ -98,7 +131,145 @@ console.log(greet.apply(user, ["Hello"]));  // "Hello, Yash"
 const greetUser = greet.bind(user, "Hello");
 console.log(greetUser());                  // "Hello, Yash"
 
-#Ans 10) Prototypes and property lookup
+## Objects, arrays, and collections
+
+#Ans 21) Merging objects with spread
+
+const settings = { ...defaults, ...preferences };
+
+console.log(settings); // { theme: "dark", language: "en", notifications: false }
+
+The later spread wins when both objects supply the same key.
+
+#Ans 22) Object destructuring and rest
+
+const { theme, ...remainingSettings } = settings;
+
+console.log(theme);             // "dark"
+console.log(remainingSettings); // { language: "en", notifications: false }
+
+#Ans 23) Parameter destructuring
+
+function formatUser({ name, age, email = "N/A" }) {
+  return [name, age, email].join(",");
+}
+
+console.log(formatUser({ name: "Alice", age: 25 })); // "Alice,25,N/A"
+
+#Ans 24) Rest parameters
+
+function multiply(multiplier, ...numbers) {
+  return numbers.reduce((sum, number) => sum + multiplier * number, 0);
+}
+
+console.log(multiply(2, 3, 4, 5)); // 24
+
+The rest parameter collects the arguments after multiplier into the numbers array.
+
+#Ans 25) slice() vs. splice()
+
+const middle = items.slice(1, 3);
+console.log(middle); // ["draft", "review"]
+
+const removed = items.splice(1, 2, "updated");
+console.log(removed); // ["draft", "review"]
+console.log(items);   // ["start", "updated", "end"]
+
+slice() returns a new array and excludes the end index. splice() changes the input array and returns the removed elements. Its second argument is the number of elements to remove.
+
+#Ans 26) Shallow and deep copies
+
+const shallow = { ...user };
+const deep = structuredClone(user);
+
+shallow.address.city = "Pune";
+deep.address.city = "Mumbai";
+
+console.log(user.address.city); // "Pune"
+console.log(deep.address.city); // "Mumbai"
+
+A shallow copy creates a new outer object and shares its nested references. A deep copy creates independent copies of supported nested values.
+
+#Ans 27) structuredClone() limits
+
+structuredClone() copies a Date as a new Date with the same timestamp. An own enumerable function-valued property causes a DataCloneError.
+
+const original = new Date(0);
+const copied = structuredClone(original);
+
+console.log(copied instanceof Date); // true
+console.log(copied.getTime());       // 0
+console.log(copied === original);    // false
+
+#Ans 28) map(), filter(), and reduce()
+
+See concepts.js #23) for map(), filter(), and reduce(). In this exercise, filter() selects the paid orders, map() extracts their IDs, and reduce() adds their amounts. The initial value of 0 makes the total zero when no orders are paid.
+
+const paidOrders = orders.filter((order) => order.paid);
+const paidIds = paidOrders.map((order) => order.id);
+const paidTotal = paidOrders.reduce((total, order) => total + order.amount, 0);
+
+console.log(paidIds);   // [101, 103]
+console.log(paidTotal); // 100
+
+#Ans 29) find(), some(), and every()
+
+find() returns the first element that matches the condition, or undefined if none matches. some() checks whether at least one element matches. every() checks whether all elements match.
+
+const inProgress = applications.find((item) => item.status === "in-progress");
+const hasRejected = applications.some((item) => item.status === "rejected");
+const allSaved = applications.every((item) => item.status === "saved");
+
+console.log(inProgress);  // { id: 102, status: "in-progress" }
+console.log(hasRejected); // true
+console.log(allSaved);    // false
+
+#Ans 30) Removing duplicates with Set
+
+A Set stores unique values in insertion order. Spreading it into an array gives the unique IDs in that order.
+
+const uniqueIds = [...new Set(selectedIds)];
+console.log(uniqueIds); // [101, 102, 103]
+
+#Ans 31) Looking up records with Map
+
+A Map stores values by key. Use each user's ID as the key and the complete user object as the value.
+
+const usersById = new Map(users.map((user) => [user.id, user]));
+console.log(usersById.get(102)); // { id: 102, name: "Ravi" }
+
+#Ans 32) Flattening with flat()
+
+flat() returns a new array. The default depth is 1, and Infinity removes all nesting.
+
+console.log(values.flat());         // [1, 2, [3, 4], 5]
+console.log(values.flat(Infinity)); // [1, 2, 3, 4, 5]
+
+#Ans 33) Flattening one level with a loop
+
+When an item is an array, append its immediate children. Otherwise, append the item itself.
+
+function flattenOneLevel(items) {
+  const result = [];
+
+  for (const item of items) {
+    if (Array.isArray(item)) {
+      for (const child of item) {
+        result.push(child);
+      }
+    } else {
+      result.push(item);
+    }
+  }
+
+  return result;
+}
+
+console.log(flattenOneLevel(values)); // [1, 2, [3, 4], 5]
+
+## Prototypes and classes
+
+#Ans 34) Prototypes and property lookup
 
 const permissions = { canEdit: true };
 const user = Object.create(permissions);
@@ -111,7 +282,20 @@ console.log(Object.getPrototypeOf(user) === permissions); // true
 
 JavaScript checks the object itself first, then looks up the property along its prototype chain. The search stops at the first match or when it reaches null. Here, canEdit is inherited and name is an own property.
 
-#Ans 11) Classes and inheritance
+#Ans 35) Classes, constructors, and new
+
+class Notification {
+  constructor(message) {
+    this.message = message;
+  }
+}
+
+const notice = new Notification("Interview confirmed");
+console.log(notice.message); // "Interview confirmed"
+
+new creates an instance and runs the constructor with this set to that instance.
+
+#Ans 36) Class inheritance
 
 class Notification {
   constructor(message) {
@@ -137,171 +321,51 @@ class EmailNotification extends Notification {
 const notice = new EmailNotification("Yash", "Interview confirmed");
 console.log(notice.format()); // "To Yash: Interview confirmed"
 
-new creates an instance. extends links the child class to its parent, so instances can use inherited methods through the prototype chain. In a derived constructor, call super() before using this. Inside the overridden format() method, super.format() calls the parent implementation with the current instance as its receiver.
+extends links the child class to its parent, so instances can use inherited methods through the prototype chain. In a derived constructor, call super() before using this. Inside the overridden format() method, super.format() calls the parent implementation with the current instance as its receiver.
 
-#Ans 12) Callbacks, promises, and async/await
+#Ans 37) Encapsulation
 
-See concepts.js #4) for callbacks, #5) for callback hell, #6) for promises and chaining, and #7) for async/await and the return value of an async function.
+Encapsulation controls access to internal state. For example, a class can store a balance in a private field such as #balance and let callers change it only through a deposit() method that checks the amount.
+
+#Ans 38) Abstraction
+
+Abstraction gives callers a simple way to perform an operation while keeping its implementation details behind it. For example, a login(email, password) function can handle the HTTP request and session response behind one call.
+
+#Ans 39) Polymorphism
+
+Polymorphism lets different objects respond to the same operation in their own way. A notify(channel, message) function can call channel.send(message) whether the channel is an email sender or a push notification sender.
+
+## Asynchronous JavaScript
+
+#Ans 40) Callbacks
+
+A callback is a function passed to another function so it can be called at the appropriate time. A callback can run immediately or later.
 
 function runCallback(callback) {
-  return callback();
+  console.log(callback());
 }
 
-function greet() {
-  return "Hello";
-}
+runCallback(() => "Hello"); // "Hello"
 
-console.log(runCallback(greet)); // "Hello"
+#Ans 41) Callback hell
 
-#Ans 13) Execution context, tasks, and microtasks
+Callback hell happens when dependent asynchronous operations are nested several levels deep, making their order and error handling hard to follow. Extracting named functions can reduce nesting. If the operations return promises, return each promise from a flat .then() chain or await the operations in order.
 
-See concepts.js #14) for execution contexts and the call stack, and #15) for browser tasks and microtasks.
+#Ans 42) Promises
 
-start
-end
-promise
-await
-timer
+A Promise represents the eventual result of an operation. It starts pending and can settle as fulfilled with a value or rejected with a reason. Use then() to handle a fulfilled result and catch() to handle a rejection. Each then() call returns a new promise, so you can chain steps.
 
-In this example, .then() queues its handler before await queues the continuation of run(). Both microtasks run before the timer callback.
+#Ans 43) async and await
 
-#Ans 14) Loop bindings and asynchronous callbacks
+An async function always returns a promise. Returning a value fulfills that promise with the value, and throwing rejects it. await suspends the rest of that function until the awaited result is ready. Other code can keep running. If the awaited promise rejects, await throws at that point, so you can handle it with try/catch.
 
-The first loop logs 3, 3, 3. All callbacks close over the same var binding, and the loop has already assigned 3 by the time the callbacks run. The second loop logs 0, 1, 2 because a let declaration in the loop header creates a separate binding for each iteration.
+#Ans 44) The browser event loop
 
-Switch var to let, as in the second loop. If var must stay, capture its current value in a block-scoped constant for each callback.
+The output is "start", "end", "promise", then "timer".
 
-for (var i = 0; i < 3; i++) {
-  const index = i;
-  setTimeout(() => console.log(index), 0);
-}
+The browser runs the current script to completion, so the two synchronous logs come first. The promise handler is queued as a microtask. After the script's task ends and the call stack is empty, the browser processes queued microtasks before moving on to the next task. The timer callback runs in a later task, even with a delay of 0.
 
-#Ans 15) Fetching data with error handling
-
-The endpoint returns a JSON object with a name property. fetch() rejects on network failures. It can fulfill on HTTP failures like 404 or 500, so check response.ok before reading the body. response.json() returns a promise that rejects if the body contains invalid JSON.
-
---Using a promise chain
-
-fetch("https://jsonplaceholder.typicode.com/users/1")
-  .then((response) => {
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-    return response.json();
-  })
-  .then((user) => console.log(user.name))
-  .catch((error) => console.error("Could not load user:", error.message));
-
---Using async/await
-
-async function printUserName() {
-  try {
-    const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-    const user = await response.json();
-    console.log(user.name);
-  } catch (error) {
-    console.error("Could not load user:", error.message);
-  }
-}
-
-printUserName();
-
-#Ans 16) Debouncing and throttling
-
-See concepts.js #25) for debounce vs. throttle, including search input and scroll examples.
-
-function debounce(fn, delay) {
-  let timer;
-
-  return function debounced(...args) {
-    clearTimeout(timer);
-    timer = setTimeout(() => fn.apply(this, args), delay);
-  };
-}
-
-Each call cancels the previous timer. The timer's arrow function captures this from the wrapper call, and apply() forwards that receiver and the latest arguments.
-
-#Ans 17) Primitive values and shared object references
-
-See concepts.js #16) for primitive and object assignments.
-
-10 11
-applied draft
-
-snapshot keeps the original number. current and application initially refer to the same object, so assigning current.status changes the object visible through application. Reassigning current then makes it refer to a different object.
-
-#Ans 18) Parameter destructuring and rest parameters
-
-See concepts.js #17) for destructuring and rest parameters.
-
-function formatUser({ name, age, email = "N/A" }) {
-  return [name, age, email].join(",");
-}
-
-function multiply(multiplier, ...numbers) {
-  return numbers.reduce((sum, number) => sum + multiplier * number, 0);
-}
-
-console.log(formatUser({ name: "Alice", age: 25 })); // "Alice,25,N/A"
-console.log(multiply(2, 3, 4, 5));                  // 24
-
-#Ans 19) Assignment to an undeclared name
-
-If the name has no existing binding, an assignment such as total = 10 can create a property on the global object in a non-strict script. In strict mode, the assignment throws a ReferenceError. ES modules run in strict mode automatically.
-
-#Ans 20) Encapsulation, abstraction, and polymorphism
-
-- Encapsulation controls access to internal state. For example, a class can hold data in a private field and expose methods that validate changes.
-- Abstraction exposes an operation through a simple interface. For example, a login method handles the login process behind a single public method call.
-- Polymorphism lets different implementations respond to the same operation. For example, email and push notification classes can provide different implementations of send().
-
-#Ans 21) JSX
-
-JSX is a syntax extension that lets you write HTML-like markup in JavaScript. A JSX transform converts the markup into JavaScript calls that the browser can execute. In React, those calls create React elements.
-
-#Ans 22) Frontend build tooling
-
-A transpiler turns source syntax into another form of source code. Babel and SWC can transform JSX or rewrite newer JavaScript syntax for older targets. A bundler follows imports and packages modules into files the browser can load.
-
-Vite provides a development server with hot updates and a production build command. Node.js runs tools such as Vite during development.
-
-#Ans 23) map(), filter(), and reduce()
-
-See concepts.js #23) for map(), filter(), and reduce(). In this exercise, filter() selects the paid orders, map() extracts their IDs, and reduce() adds their amounts. The initial value of 0 makes the total zero when no orders are paid.
-
-const paidOrders = orders.filter((order) => order.paid);
-const paidIds = paidOrders.map((order) => order.id);
-const paidTotal = paidOrders.reduce((total, order) => total + order.amount, 0);
-
-console.log(paidIds);   // [101, 103]
-console.log(paidTotal); // 100
-
-#Ans 24) Set and Map
-
-A Set stores unique values and iterates in insertion order. A Map stores key-value pairs and lets you look up a value by its key.
-
-const uniqueIds = [...new Set(selectedIds)];
-const usersById = new Map(users.map((user) => [user.id, user]));
-
-console.log(uniqueIds);         // [101, 102, 103]
-console.log(usersById.get(102)); // { id: 102, name: "Ravi" }
-
-#Ans 25) undefined, null, and NaN
-
-See concepts.js #13) for undefined, null, and NaN. The output is undefined, null, NaN, false, true.
-
-Number.isNaN() checks whether the value is already NaN without converting it. The string "fast" fails that check. Converting it with Number() produces NaN, which passes the check.
-
-#Ans 26) Function declarations and expressions
-
-See concepts.js #11) for function hoisting and #12) for the temporal dead zone.
-
-Snippet A logs "Hello". Snippet B throws a ReferenceError because the const binding has yet to be initialized. With var, the binding holds undefined before assignment, so calling it throws a TypeError.
-
-#Ans 27) Promise.all() and Promise.allSettled()
+#Ans 45) Promise.all() and Promise.allSettled()
 
 Use Promise.all() when every result is required. It fulfills with the results in input order when all inputs fulfill. Here it rejects with the "Notifications unavailable" error. That rejection does not cancel work already in progress.
 
@@ -312,7 +376,7 @@ Use Promise.allSettled() when partial results are useful. It waits for both inpu
   { status: "rejected", reason: new Error("Notifications unavailable") },
 ]
 
-#Ans 28) Waiting for asynchronous work in a loop
+#Ans 46) Waiting for asynchronous work in a loop
 
 forEach() discards the promises returned by its callbacks. The await inside each callback pauses that callback, so the outer function can reach "Done" before those promises settle.
 
@@ -332,7 +396,47 @@ async function loadUsersTogether(ids, loadUser) {
   console.log("Done");
 }
 
-#Ans 29) Event delegation
+#Ans 47) Fetching data with error handling
+
+The endpoint returns a JSON object with a name property. fetch() rejects on network failures. It can fulfill on HTTP failures like 404 or 500, so check response.ok before reading the body. response.json() returns a promise that rejects if the body contains invalid JSON.
+
+async function printUserName() {
+  try {
+    const response = await fetch("https://jsonplaceholder.typicode.com/users/1");
+    if (!response.ok) {
+      throw new Error("HTTP " + response.status);
+    }
+    const user = await response.json();
+    console.log(user.name);
+  } catch (error) {
+    console.error("Could not load user:", error.message);
+  }
+}
+
+printUserName();
+
+## Browser JavaScript
+
+#Ans 48) Debouncing
+
+Debouncing waits for a pause in repeated calls. A search input can use it to wait until the user stops typing before sending a request.
+
+function debounce(fn, delay) {
+  let timer;
+
+  return function debounced(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
+Each call replaces the previous timer. When the timer runs, the arrow callback uses the wrapper call's this and forwards its arguments.
+
+#Ans 49) Throttling
+
+Throttling limits a function to at most one execution per interval. You could throttle a scroll handler so it records the current scroll position at most once every 100 milliseconds during continuous scrolling.
+
+#Ans 50) Event delegation
 
 Clicks bubble from the clicked element to its ancestors. With one listener on the list, the same handler can process clicks from buttons added later. When you click the text inside the span, event.target is the span and event.currentTarget is the list while its listener runs.
 
@@ -347,7 +451,7 @@ list.addEventListener("click", (event) => {
   console.log(button.dataset.applicationId); // "101" for the button in the question
 });
 
-#Ans 30) Browser storage and cookies
+#Ans 51) Browser storage and cookies
 
 - localStorage is scoped to the origin and normally survives browser restarts. Use it for a theme preference.
 - sessionStorage is scoped to the origin and tab session. It survives a reload in that tab and is normally cleared when the tab closes. Use it for a draft that only belongs to the current tab.
@@ -355,15 +459,33 @@ list.addEventListener("click", (event) => {
 
 The browser does not automatically send localStorage or sessionStorage values with HTTP requests.
 
-#Ans 31) Optional chaining and default values
+#Ans 52) Handling a form submission
 
-0
-10
-10
+Listen for submit on the form so the handler works for the submit button and keyboard submission. preventDefault() stops the browser's normal form submission. trim() lets you reject input that contains only spaces. Assign the title to textContent so it is displayed as text.
 
-?. returns undefined when the value on its left is null or undefined. ?? uses its fallback only for null or undefined, so it keeps a valid count of 0. || uses its fallback for any falsy value, including 0 and an empty string.
+const form = document.querySelector("#application-form");
+const message = document.querySelector("#form-message");
+const list = document.querySelector("#applications");
 
-#Ans 32) ES modules and CommonJS
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const title = String(new FormData(form).get("title") ?? "").trim();
+
+  if (!title) {
+    message.textContent = "Enter an application title.";
+    return;
+  }
+
+  const item = document.createElement("li");
+  item.textContent = title;
+  list.append(item);
+  message.textContent = "";
+  form.reset();
+});
+
+## Modules and frontend tooling
+
+#Ans 53) ES modules and CommonJS
 
 ES modules use export and import. In Node.js, the .mjs extension identifies an ES module. A package with "type": "module" also treats its .js files as ES modules.
 
@@ -388,67 +510,15 @@ module.exports = { add };
 const { add } = require("./math.cjs");
 console.log(add(2, 3)); // 5
 
-#Ans 33) find(), some(), and every()
+#Ans 54) JSX
 
-find() returns the first element that matches the condition, or undefined if none matches. some() checks whether at least one element matches. every() checks whether all elements match.
+JSX is a syntax extension that lets you write HTML-like markup in JavaScript. A JSX transform converts the markup into JavaScript calls that the browser can execute. In React, those calls create React elements.
 
-const inProgress = applications.find((item) => item.status === "in-progress");
-const hasRejected = applications.some((item) => item.status === "rejected");
-const allSaved = applications.every((item) => item.status === "saved");
+#Ans 55) Transpilers and bundlers
 
-console.log(inProgress);  // { id: 102, status: "in-progress" }
-console.log(hasRejected); // true
-console.log(allSaved);    // false
+A transpiler converts source syntax into another form of source code. For example, a JSX transform turns JSX into JavaScript calls. A bundler follows imports and packages modules into files the browser can load.
 
-#Ans 34) Flattening a nested array
+#Ans 56) Vite and Node.js
 
-flat() returns a new array. The default depth is 1. Pass Infinity to flatten every level.
-
-console.log(values.flat());         // [1, 2, [3, 4], 5]
-console.log(values.flat(Infinity)); // [1, 2, 3, 4, 5]
-
-To flatten the example by one level yourself, append each immediate child of a nested array directly to the result.
-
-function flattenOneLevel(items) {
-  const result = [];
-
-  for (const item of items) {
-    if (Array.isArray(item)) {
-      for (const child of item) {
-        result.push(child);
-      }
-    } else {
-      result.push(item);
-    }
-  }
-
-  return result;
-}
-
-console.log(flattenOneLevel(values)); // [1, 2, [3, 4], 5]
-
-#Ans 35) Handling a form submission
-
-Listen for submit on the form so the handler works for the submit button and keyboard submission. preventDefault() stops the browser's normal form submission. trim() lets you reject input that contains only spaces. Assign the title to textContent so it is displayed as text.
-
-const form = document.querySelector("#application-form");
-const message = document.querySelector("#form-message");
-const list = document.querySelector("#applications");
-
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const title = String(new FormData(form).get("title") ?? "").trim();
-
-  if (!title) {
-    message.textContent = "Enter an application title.";
-    return;
-  }
-
-  const item = document.createElement("li");
-  item.textContent = title;
-  list.append(item);
-  message.textContent = "";
-  form.reset();
-});
-
+Vite provides a development server with hot updates and a production build command. Node.js runs the tool on your machine during development and build. The generated frontend assets run in the browser.
 */

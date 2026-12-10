@@ -205,7 +205,7 @@ The setup depends on the Vite and plugin versions. Check the project's vite.conf
 Vite plugin reference
 https://vite.dev/plugins/
 
-For the roles of transpilers and bundlers, see javascript/questions.js #22).
+For the roles of transpilers and bundlers, see javascript/questions.js #55).
 
 ## React interview practice
 
